@@ -678,17 +678,6 @@
     }
     /* ============================================================
        LAYOUT ORDER FIX — search input above SEO sections
-       ============================================================
-       style.css defines .wrapper as a flex column and sets order
-       values on the original sections. The new SEO sections added
-       for SEO (seo-features, platforms-strip, faq-section) had no
-       order property, so they fell to the flex default of order:0
-       and rendered BEFORE sections with order:1+ — pushing the
-       search input below them on mobile and in PWA standalone mode.
-
-       Fix: explicitly set order on every direct .wrapper child.
-       The child combinator (>) gives higher specificity than the
-       single-class selectors in style.css so this always wins.
        ============================================================ */
     .wrapper {
       display: flex;
@@ -696,30 +685,136 @@
       align-items: stretch;
     }
     .wrapper > .header              { order: 1; }
-    .wrapper > .leaderboard-wrap    { order: 2; }
-    .wrapper > .search-section      { order: 3; }
-    .wrapper > .result-section      { order: 4; }
-    .wrapper > .soft-ad-break       { order: 5; }
-    .wrapper > .seo-features        { order: 6; }
-    .wrapper > .platforms-strip     { order: 7; }
-    .wrapper > .faq-section         { order: 8; }
-    .wrapper > .app-banner          { order: 9; }
-    .wrapper > .desktop-banner-wrap { order: 10; }
-    .wrapper > .footer              { order: 11; }
+    .wrapper > .mobile-app-callout  { order: 2; }
+    .wrapper > .leaderboard-wrap    { order: 3; }
+    .wrapper > .search-section      { order: 4; }
+    .wrapper > .result-section      { order: 5; }
+    .wrapper > .soft-ad-break       { order: 6; }
+    .wrapper > .seo-features        { order: 7; }
+    .wrapper > .platforms-strip     { order: 8; }
+    .wrapper > .faq-section         { order: 9; }
+    .wrapper > .app-banner          { order: 10; }
+    .wrapper > .desktop-banner-wrap { order: 11; }
+    .wrapper > .footer              { order: 12; }
 
     /* PWA standalone mode: same order, apply safe-area padding to footer */
     @media (display-mode: standalone) {
       .wrapper > .header              { order: 1; }
-      .wrapper > .leaderboard-wrap    { order: 2; }
-      .wrapper > .search-section      { order: 3; }
-      .wrapper > .result-section      { order: 4; }
-      .wrapper > .soft-ad-break       { order: 5; }
-      .wrapper > .seo-features        { order: 6; }
-      .wrapper > .platforms-strip     { order: 7; }
-      .wrapper > .faq-section         { order: 8; }
-      .wrapper > .app-banner          { order: 9; }
-      .wrapper > .desktop-banner-wrap { order: 10; }
-      .wrapper > .footer              { order: 11; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+      .wrapper > .mobile-app-callout  { order: 2; }
+      .wrapper > .leaderboard-wrap    { order: 3; }
+      .wrapper > .search-section      { order: 4; }
+      .wrapper > .result-section      { order: 5; }
+      .wrapper > .soft-ad-break       { order: 6; }
+      .wrapper > .seo-features        { order: 7; }
+      .wrapper > .platforms-strip     { order: 8; }
+      .wrapper > .faq-section         { order: 9; }
+      .wrapper > .app-banner          { order: 10; }
+      .wrapper > .desktop-banner-wrap { order: 11; }
+      .wrapper > .footer              { order: 12; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+    }
+
+    /* ── Mobile / Android Native App Callout ──────────────────────── */
+    .mobile-app-callout {
+      display: none;
+      background: linear-gradient(135deg, rgba(232, 184, 0, 0.14) 0%, rgba(24, 18, 8, 0.96) 100%);
+      border: 1.5px solid rgba(232, 184, 0, 0.45);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin: 12px auto 20px;
+      max-width: 680px;
+      width: calc(100% - 32px);
+      box-sizing: border-box;
+      box-shadow: 0 4px 24px rgba(232, 184, 0, 0.15), 0 2px 10px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      z-index: 10;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-app-callout.is-visible {
+      display: flex;
+    }
+
+    .mac-content {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .mac-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mac-tag {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #E8B800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(232, 184, 0, 0.16);
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(232, 184, 0, 0.35);
+    }
+
+    .mac-message {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #f0e8cc;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .mac-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #E8B800 0%, #D4A800 100%);
+      color: #0A0A0A !important;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 30px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(232, 184, 0, 0.35);
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .mac-btn:hover, .mac-btn:active {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(232, 184, 0, 0.55);
+      background: linear-gradient(135deg, #FFC700 0%, #E8B800 100%);
+    }
+
+    @media (max-width: 768px) {
+      .mobile-app-callout {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding: 16px 14px;
+        gap: 14px;
+        margin: 10px auto 16px;
+      }
+      .mac-badge {
+        justify-content: center;
+      }
+      .mac-btn {
+        width: 100%;
+        box-sizing: border-box;
+      }
     }
 
   </style>
@@ -780,6 +875,30 @@
       <p class="tagline">Free YouTube Video Downloader &amp; MP3 Converter</p>
       <p class="seo-sub-tagline">YouTube to MP4 &nbsp;·&nbsp; YouTube to MP3 &nbsp;·&nbsp; HD &amp; 4K &nbsp;·&nbsp; 1000+ Sites</p>
     </header>
+
+    <!-- Mobile / Android Native App Prompt -->
+    <aside class="mobile-app-callout" id="mobileAppCallout" aria-label="Download native YouTube Downloader app">
+      <div class="mac-content">
+        <div class="mac-badge">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="#E8B800">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          <span class="mac-tag">Feeling slow?</span>
+        </div>
+        <p class="mac-message">
+          Download YouTube Videos seamlessly by downloading this version of native Android app.
+        </p>
+      </div>
+      <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1.0/AD-YT-v1.0.apk"
+         class="mac-btn"
+         download="AD-YT-v1.0.apk"
+         title="Download AD-YT v1.0 APK">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Download AD-YT (APK)</span>
+      </a>
+    </aside>
 
     <!-- Leaderboard Ads -->
     <div class="leaderboard-wrap" aria-hidden="true">
@@ -990,12 +1109,24 @@
           <p class="app-banner-eyebrow">▼ Android App</p>
           <h2 class="app-banner-title">Download even faster with our app</h2>
           <p class="app-banner-desc">YouTube, Instagram, TikTok and 1000+ sites — all working seamlessly on your device. Save videos for offline use. Just paste and download.</p>
-          <a href="https://play.google.com/store/apps/details?id=com.any.down.video.downloader.videodownloader" target="_blank" rel="noopener noreferrer" class="playstore-btn playstore-btn--dark"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.98.2l12.49-11.9-3.47-3.47L3.18 23.76zM.48 1.6A1.5 1.5 0 0 0 0 2.7v18.6c0 .43.17.83.48 1.1l.08.08 10.43-10.43v-.25L.56 1.52.48 1.6zM22.3 10.5l-2.97-1.69-3.3 3.14 3.3 3.15 3-1.71c.85-.48.85-1.27-.03-1.89zM4.16.24L16.65 12.1l-3.47 3.47L3.18.44A1.2 1.2 0 0 1 4.16.24z"/></svg>Get it on Google Play</a>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 6px;">
+            <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1.0/AD-YT-v1.0.apk"
+               download="AD-YT-v1.0.apk"
+               class="playstore-btn"
+               style="background: linear-gradient(135deg, #E8B800 0%, #D4A800 100%); color: #0A0A0A; font-weight: 700; border: none; padding: 12px 20px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: 0 4px 14px rgba(232, 184, 0, 0.35);">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0A0A0A" stroke-width="2.5"><path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download AD-YT APK (YouTube Unlocked)
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.any.down.video.downloader.videodownloader" target="_blank" rel="noopener noreferrer" class="playstore-btn playstore-btn--dark">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.98.2l12.49-11.9-3.47-3.47L3.18 23.76zM.48 1.6A1.5 1.5 0 0 0 0 2.7v18.6c0 .43.17.83.48 1.1l.08.08 10.43-10.43v-.25L.56 1.52.48 1.6zM22.3 10.5l-2.97-1.69-3.3 3.14 3.3 3.15 3-1.71c.85-.48.85-1.27-.03-1.89zM4.16.24L16.65 12.1l-3.47 3.47L3.18.44A1.2 1.2 0 0 1 4.16.24z"/></svg>
+              Get it on Google Play
+            </a>
+          </div>
         </div>
         <div class="app-banner-qr">
           <div class="qr-frame">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.any.down.video.downloader.videodownloader&bgcolor=111111&color=E8B800&qzone=2" alt="Scan to download AnyDown YouTube downloader on Android" class="qr-img" width="130" height="130" />
-            <p class="qr-label">Scan to download</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fgithub.com%2Fabdulmughees00090%2Fanydown-frontend%2Freleases%2Fdownload%2Fv1.0%2FAD-YT-v1.0.apk&bgcolor=111111&color=E8B800&qzone=2" alt="Scan to download AD-YT APK on Android" class="qr-img" width="130" height="130" />
+            <p class="qr-label">Scan for APK</p>
           </div>
         </div>
       </div>
@@ -1102,6 +1233,18 @@
       deferredPrompt = null;
       if (installBtn) installBtn.style.display = 'none';
     });
+
+    // ── Mobile/Android Native App Callout Initialization ─────────────────
+    (function initMobileAppCallout() {
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      const isMobile = window.matchMedia('(max-width: 768px)').matches || /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+      const callout = document.getElementById('mobileAppCallout');
+
+      if (callout && (isAndroid || isMobile || isStandalone)) {
+        callout.classList.add('is-visible');
+      }
+    })();
   </script>
 
 </body>
