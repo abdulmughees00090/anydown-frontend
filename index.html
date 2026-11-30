@@ -19,7 +19,7 @@
   <!-- ============================================ -->
   <script>
   (function () {
-    var SITE_VER = 'anydown-v3'; // ← bump this + sw.js on every deploy
+    var SITE_VER = 'anydown-v4'; // ← bump this + sw.js on every deploy
     try {
       if (localStorage.getItem('anydown_cache_ver') !== SITE_VER) {
         // Nuke every cache entry this origin has ever written
@@ -703,8 +703,8 @@
     .wrapper > .faq-section         { order: 9; }
     .wrapper > .app-banner          { order: 10; }
     .wrapper > .compare-section     { order: 11; }
-    .wrapper > .desktop-banner-wrap { order: 11; }
-    .wrapper > .footer              { order: 12; }
+    .wrapper > .desktop-banner-wrap { order: 12; }
+    .wrapper > .footer              { order: 13; }
 
     /* PWA standalone mode: same order, apply safe-area padding to footer */
     @media (display-mode: standalone) {
@@ -921,77 +921,215 @@
       }
     }
 
-    /* ── Comparison Table & App Specs Section ───────────────── */
+    /* ── Comparison & Specifications Section ───────────────── */
     .compare-section {
-      padding: 32px 24px 20px;
-      max-width: 720px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 32px 0 20px;
       margin: 0 auto;
       position: relative;
       z-index: 2;
     }
+
+    /* Desktop/Tablet Table View */
     .table-container {
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      border-radius: 14px;
-      border: 1px solid rgba(232, 184, 0, 0.15);
+      border-radius: 16px;
+      border: 1px solid rgba(232, 184, 0, 0.18);
       background: rgba(255, 255, 255, 0.02);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     }
+
     .compare-table {
       width: 100%;
+      min-width: 620px;
       border-collapse: collapse;
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       text-align: left;
     }
+
     .compare-table th {
       background: rgba(232, 184, 0, 0.08);
       color: #E8B800;
-      font-weight: 600;
-      padding: 14px 16px;
-      border-bottom: 1px solid rgba(232, 184, 0, 0.15);
-      white-space: nowrap;
+      font-weight: 700;
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(232, 184, 0, 0.18);
+      letter-spacing: 0.02em;
     }
+
+    .compare-table th.col-highlight {
+      background: rgba(232, 184, 0, 0.16);
+      color: #FFD700;
+      border-left: 1px solid rgba(232, 184, 0, 0.25);
+      border-right: 1px solid rgba(232, 184, 0, 0.25);
+    }
+
     .compare-table td {
-      padding: 12px 16px;
+      padding: 13px 18px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      color: rgba(240, 232, 204, 0.7);
+      color: rgba(240, 232, 204, 0.72);
       line-height: 1.45;
     }
+
+    .compare-table td.col-highlight {
+      background: rgba(232, 184, 0, 0.03);
+      border-left: 1px solid rgba(232, 184, 0, 0.15);
+      border-right: 1px solid rgba(232, 184, 0, 0.15);
+      font-weight: 500;
+    }
+
     .compare-table tr:last-child td {
       border-bottom: none;
     }
+
     .compare-table .feature-col {
-      font-weight: 500;
+      font-weight: 600;
       color: #f0e8cc;
       white-space: nowrap;
     }
+
     .compare-table .badge-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       color: #4cd964;
       font-weight: 600;
     }
+
     .compare-table .badge-locked {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       color: #ff6b6b;
       font-weight: 500;
     }
 
-    .security-notice-box {
-      margin-top: 14px;
-      padding: 14px 16px;
-      background: rgba(232, 184, 0, 0.06);
-      border-left: 3px solid #E8B800;
-      border-radius: 0 10px 10px 0;
-      font-size: 0.8rem;
-      color: rgba(240, 232, 204, 0.7);
-      line-height: 1.55;
+    /* Mobile Comparison Cards View (hidden by default on desktop) */
+    .compare-mobile-cards {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      margin-bottom: 20px;
     }
-    .security-notice-box strong {
+
+    .compare-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(232, 184, 0, 0.12);
+      border-radius: 14px;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    .compare-card.card-featured {
+      background: linear-gradient(135deg, rgba(232, 184, 0, 0.1) 0%, rgba(20, 16, 8, 0.9) 100%);
+      border: 1.5px solid rgba(232, 184, 0, 0.4);
+      box-shadow: 0 4px 16px rgba(232, 184, 0, 0.12);
+    }
+
+    .compare-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .compare-card-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f0e8cc;
+      margin: 0;
+    }
+
+    .compare-card.card-featured .compare-card-title {
       color: #E8B800;
     }
-    @media (max-width: 480px) {
-      .compare-section { padding: 24px 16px 16px; }
-      .security-notice-box { padding: 12px 14px; font-size: 0.78rem; }
+
+    .compare-card-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 12px;
+    }
+
+    .pill-active {
+      background: rgba(76, 217, 100, 0.15);
+      color: #4cd964;
+      border: 1px solid rgba(76, 217, 100, 0.3);
+    }
+
+    .pill-locked {
+      background: rgba(255, 107, 107, 0.12);
+      color: #ff6b6b;
+      border: 1px solid rgba(255, 107, 107, 0.25);
+    }
+
+    .pill-web {
+      background: rgba(232, 184, 0, 0.12);
+      color: #E8B800;
+      border: 1px solid rgba(232, 184, 0, 0.25);
+    }
+
+    .compare-card-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .compare-card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .compare-card-label {
+      color: rgba(240, 232, 204, 0.5);
+      flex-shrink: 0;
+    }
+
+    .compare-card-val {
+      color: #f0e8cc;
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .security-notice-box {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 6px;
+      padding: 16px 18px;
+      background: rgba(232, 184, 0, 0.06);
+      border-left: 3.5px solid #E8B800;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.84rem;
+      color: rgba(240, 232, 204, 0.72);
+      line-height: 1.55;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .security-notice-box strong {
+      color: #E8B800;
+      font-weight: 700;
+    }
+
+    /* Switch from Table to Cards on mobile screens */
+    @media (max-width: 680px) {
+      .table-container { display: none; }
+      .compare-mobile-cards { display: flex; }
+      .compare-section { padding: 24px 0 16px; }
+      .security-notice-box { padding: 14px 14px; font-size: 0.8rem; }
     }
 
   </style>
@@ -1321,61 +1459,181 @@
       <h2 class="seo-section-title">Web vs. Play Store vs. AD-YT APK</h2>
       <p class="seo-section-desc">Choose the right version for your needs. The standalone AD-YT Android APK operates client-side yt-dlp to deliver uninterrupted YouTube downloads.</p>
 
+      <!-- Desktop / Tablet Table View -->
       <div class="table-container">
         <table class="compare-table" aria-label="AnyDown Version Comparison Table">
           <thead>
             <tr>
-              <th scope="col">Capability</th>
-              <th scope="col">AnyDown Web</th>
-              <th scope="col">Play Store (YT Locked)</th>
-              <th scope="col">AD-YT APK (YT Unlocked)</th>
+              <th scope="col" style="width: 28%;">Capability</th>
+              <th scope="col" style="width: 24%;">AnyDown Web</th>
+              <th scope="col" style="width: 24%;">Play Store (YT Locked)</th>
+              <th scope="col" class="col-highlight" style="width: 24%;">AD-YT APK (YT Unlocked)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="feature-col">YouTube Downloads</td>
-              <td>Supported (Subject to server rate-limits)</td>
-              <td><span class="badge-locked">✖ Not Available</span></td>
-              <td><span class="badge-active">✔ Full Speed (Direct)</span></td>
+              <td>Supported (Server limits)</td>
+              <td><span class="badge-locked">✖ Disabled</span></td>
+              <td class="col-highlight"><span class="badge-active">✔ Full Speed</span></td>
             </tr>
             <tr>
               <td class="feature-col">1000+ Other Sites (IG, TikTok)</td>
               <td><span class="badge-active">✔ Supported</span></td>
               <td><span class="badge-active">✔ Supported</span></td>
-              <td><span class="badge-active">✔ Supported</span></td>
+              <td class="col-highlight"><span class="badge-active">✔ Supported</span></td>
             </tr>
             <tr>
               <td class="feature-col">Max Video Quality</td>
               <td>Up to 4K (2160p) MP4</td>
               <td>Up to 1080p MP4</td>
-              <td>Up to 4K (2160p) MP4</td>
+              <td class="col-highlight">Up to 4K (2160p) MP4</td>
             </tr>
             <tr>
               <td class="feature-col">Audio Extraction</td>
               <td>M4A High-Bitrate</td>
               <td>M4A High-Bitrate</td>
-              <td>M4A High-Bitrate</td>
+              <td class="col-highlight">M4A High-Bitrate</td>
             </tr>
             <tr>
               <td class="feature-col">Core Download Engine</td>
               <td>Server API</td>
               <td>Client yt-dlp core</td>
-              <td>Client yt-dlp core</td>
+              <td class="col-highlight">Client yt-dlp core</td>
             </tr>
             <tr>
               <td class="feature-col">Installation Required</td>
-              <td>None (Runs in browser)</td>
+              <td>None (Browser-based)</td>
               <td>Install via Play Store</td>
-              <td>Direct APK Sideload</td>
+              <td class="col-highlight">Direct APK Sideload</td>
             </tr>
             <tr>
               <td class="feature-col">Price &amp; Subscription</td>
               <td>100% Free</td>
               <td>100% Free</td>
-              <td>100% Free</td>
+              <td class="col-highlight">100% Free</td>
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- Mobile Native Comparison Cards -->
+      <div class="compare-mobile-cards" aria-label="Mobile version comparison list">
+        
+        <!-- Card 1: AD-YT APK (Recommended) -->
+        <div class="compare-card card-featured">
+          <div class="compare-card-header">
+            <h3 class="compare-card-title">AD-YT APK (Recommended)</h3>
+            <span class="compare-card-pill pill-active">YT Unlocked</span>
+          </div>
+          <div class="compare-card-rows">
+            <div class="compare-card-row">
+              <span class="compare-card-label">YouTube Downloads</span>
+              <span class="compare-card-val badge-active">✔ Full Speed (Direct)</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">1000+ Other Sites</span>
+              <span class="compare-card-val badge-active">✔ Supported</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Max Video Quality</span>
+              <span class="compare-card-val">Up to 4K (2160p) MP4</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Audio Extraction</span>
+              <span class="compare-card-val">M4A High-Bitrate</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Download Engine</span>
+              <span class="compare-card-val">Client-side yt-dlp core</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Installation</span>
+              <span class="compare-card-val">Direct APK Sideload</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Price</span>
+              <span class="compare-card-val">100% Free</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: AnyDown Web -->
+        <div class="compare-card">
+          <div class="compare-card-header">
+            <h3 class="compare-card-title">AnyDown Web</h3>
+            <span class="compare-card-pill pill-web">No Install</span>
+          </div>
+          <div class="compare-card-rows">
+            <div class="compare-card-row">
+              <span class="compare-card-label">YouTube Downloads</span>
+              <span class="compare-card-val">Supported (Server limits)</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">1000+ Other Sites</span>
+              <span class="compare-card-val badge-active">✔ Supported</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Max Video Quality</span>
+              <span class="compare-card-val">Up to 4K (2160p) MP4</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Audio Extraction</span>
+              <span class="compare-card-val">M4A High-Bitrate</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Download Engine</span>
+              <span class="compare-card-val">Server API</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Installation</span>
+              <span class="compare-card-val">None (Browser-based)</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Price</span>
+              <span class="compare-card-val">100% Free</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Google Play Store -->
+        <div class="compare-card">
+          <div class="compare-card-header">
+            <h3 class="compare-card-title">Google Play Store</h3>
+            <span class="compare-card-pill pill-locked">YT Locked</span>
+          </div>
+          <div class="compare-card-rows">
+            <div class="compare-card-row">
+              <span class="compare-card-label">YouTube Downloads</span>
+              <span class="compare-card-val badge-locked">✖ Disabled (Policy)</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">1000+ Other Sites</span>
+              <span class="compare-card-val badge-active">✔ Supported</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Max Video Quality</span>
+              <span class="compare-card-val">Up to 1080p MP4</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Audio Extraction</span>
+              <span class="compare-card-val">M4A High-Bitrate</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Download Engine</span>
+              <span class="compare-card-val">Client yt-dlp core</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Installation</span>
+              <span class="compare-card-val">Install via Play Store</span>
+            </div>
+            <div class="compare-card-row">
+              <span class="compare-card-label">Price</span>
+              <span class="compare-card-val">100% Free</span>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- Sideload Security Notice -->
@@ -1383,6 +1641,7 @@
         <strong>Security Notice:</strong> When installing AD-YT outside Google Play, Android may show a standard prompt saying <em>"File might be harmful"</em> or asking permission to install unknown apps. This is standard Android security for sideloaded APKs. This build is clean, transparently hosted on GitHub, and contains no malware.
       </div>
     </section>
+
 
 
     <!-- Desktop Banner -->
