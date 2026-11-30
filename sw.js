@@ -18,7 +18,7 @@
 //                       index.html so users see the new version instantly.
 // ============================================================
 
-const CACHE_NAME = 'anydown-v2'; // ← bump this on every deploy
+const CACHE_NAME = 'anydown-v3'; // ← bump this on every deploy
 
 // ── INSTALL ─────────────────────────────────────────────────
 self.addEventListener('install', function (event) {

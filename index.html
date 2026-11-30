@@ -19,7 +19,7 @@
   <!-- ============================================ -->
   <script>
   (function () {
-    var SITE_VER = 'anydown-v2'; // ← bump this + sw.js on every deploy
+    var SITE_VER = 'anydown-v3'; // ← bump this + sw.js on every deploy
     try {
       if (localStorage.getItem('anydown_cache_ver') !== SITE_VER) {
         // Nuke every cache entry this origin has ever written
@@ -40,13 +40,14 @@
   <!-- ============================================ -->
   <!-- PRIMARY META TAGS                            -->
   <!-- ============================================ -->
-  <!-- Title: 55 chars — within Bing's 65-char limit and Google's ~60-char threshold -->
-  <title>AnyDown – YouTube Downloader | Free MP3 &amp; MP4 Converter</title>
-  <meta name="title" content="AnyDown – YouTube Downloader | Free MP3 &amp; MP4 Converter" />
-  <!-- Description: 148 chars — within Bing's 160-char limit -->
-  <meta name="description" content="Download YouTube videos in HD, 1080p &amp; 4K. Convert to MP3 or MP4 instantly. Free, no registration. Supports TikTok, Instagram, Twitter &amp; 1000+ sites." />
-  <meta name="keywords" content="youtube downloader, youtube video downloader, youtube to mp3, youtube to mp4, download youtube videos, free youtube downloader, hd video downloader, online video downloader, youtube mp3 converter, mp4 downloader, best youtube downloader, 4k video downloader, instagram video downloader, tiktok downloader, twitter video downloader, mp3 downloader, free video downloader, download audio from youtube, video converter online, download youtube videos free" />
-  <meta name="author" content="AnyDown by SilverFox Dynamics" />
+  <!-- Title: ~58 chars. Description: ~155 chars. Keep claims in sync with the
+       real feature set (web tool: MP4 video + native M4A/WebM audio;
+       AD-YT APK: MP4 video, YouTube unlocked). -->
+  <title>AnyDown – Free YouTube Video Downloader &amp; AD-YT Android APK</title>
+  <meta name="description" content="Download YouTube, TikTok, Instagram &amp; 1000+ site videos in MP4 up to 4K, free with no sign-up. Get AD-YT, the YouTube-unlocked AnyDown APK for Android." />
+  <meta name="keywords" content="AnyDown, AD-YT, youtube video downloader, youtube downloader apk, android video downloader, free video downloader, download youtube videos on android, youtube to mp4" />
+  <meta name="author" content="SilverFox Dynamics" />
+  <meta name="application-name" content="AnyDown" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="bingbot" content="index, follow" />
@@ -65,14 +66,14 @@
   <!-- ============================================ -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://anydown.silverfoxdynamics.com/" />
-  <meta property="og:title" content="AnyDown – Free YouTube Downloader | MP3 &amp; MP4 Converter" />
-  <meta property="og:description" content="Download YouTube videos in HD, 1080p &amp; 4K. Convert YouTube to MP3 or MP4 — free, instant, no registration. Supports TikTok, Instagram, Twitter &amp; 1000+ platforms." />
+  <meta property="og:title" content="AnyDown – Free YouTube Video Downloader &amp; AD-YT Android APK" />
+  <meta property="og:description" content="Paste a link, pick a quality, download. MP4 up to 4K from YouTube, TikTok, Instagram &amp; 1000+ sites. Android users: get AD-YT, the YouTube-unlocked APK." />
   <meta property="og:image" content="https://anydown.silverfoxdynamics.com/og-image.png" />
   <meta property="og:image:secure_url" content="https://anydown.silverfoxdynamics.com/og-image.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="AnyDown – Free YouTube video downloader. Paste a link, download in HD, 4K, MP3 or MP4." />
+  <meta property="og:image:alt" content="AnyDown – free online video downloader. Paste a link and download in HD or 4K MP4." />
   <meta property="og:site_name" content="AnyDown" />
   <meta property="og:locale" content="en_US" />
 
@@ -82,19 +83,11 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@AnyDownApp" />
   <meta name="twitter:creator" content="@AnyDownApp" />
-  <meta name="twitter:title" content="AnyDown – Free YouTube Downloader | MP3 &amp; MP4" />
-  <meta name="twitter:description" content="Download YouTube videos in HD, 1080p &amp; 4K. Convert to MP3 or MP4 instantly. Free, no sign-up. Also supports TikTok, Instagram, Twitter &amp; 1000+ sites." />
+  <meta name="twitter:title" content="AnyDown – Free YouTube Video Downloader &amp; AD-YT APK" />
+  <meta name="twitter:description" content="MP4 up to 4K from YouTube, TikTok, Instagram &amp; 1000+ sites. Free, no sign-up. Android: AD-YT, the YouTube-unlocked AnyDown APK." />
   <meta name="twitter:image" content="https://anydown.silverfoxdynamics.com/og-image.png" />
-  <meta name="twitter:image:alt" content="AnyDown – Free YouTube video downloader and MP3 converter" />
+  <meta name="twitter:image:alt" content="AnyDown – free online video downloader" />
 
-  <!-- ============================================ -->
-  <!-- DISCORD / TELEGRAM / SOCIAL EXTRAS           -->
-  <!-- ============================================ -->
-  <meta property="og:video" content="https://anydown.silverfoxdynamics.com/preview-video.mp4" />
-  <meta property="og:video:type" content="video/mp4" />
-  <meta property="og:video:width" content="1280" />
-  <meta property="og:video:height" content="720" />
-  <meta property="telegram:channel" content="@AnyDownApp" />
   <meta name="theme-color" content="#E8B800" />
 
   <!-- Apple & Mobile Web App -->
@@ -104,154 +97,167 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="format-detection" content="telephone=no" />
 
-  <!-- Pinterest Rich Pins -->
-  <meta name="pinterest:richpins" content="enabled" />
+  <!-- Machine-readable product summary for AI assistants / LLM crawlers -->
+  <link rel="alternate" type="text/plain" title="LLM-readable summary" href="https://anydown.silverfoxdynamics.com/llms.txt" />
 
   <!-- ============================================ -->
-  <!-- SCHEMA.ORG STRUCTURED DATA                   -->
+  <!-- SCHEMA.ORG STRUCTURED DATA (single @graph)   -->
+  <!-- Keep every value in sync with visible page    -->
+  <!-- content, llms.txt and the GitHub release.     -->
   <!-- ============================================ -->
-
-  <!-- 1. WebApplication -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "AnyDown",
-    "url": "https://anydown.silverfoxdynamics.com",
-    "description": "AnyDown is a free online YouTube video downloader and converter. Download YouTube videos in HD, 1080p and 4K, or convert YouTube to MP3 and MP4. Also supports TikTok, Instagram, Twitter, Facebook, Vimeo, Dailymotion and 1000+ platforms.",
-    "applicationCategory": "MultimediaApplication",
-    "applicationSubCategory": "Video Downloader",
-    "operatingSystem": "Any — works in all modern web browsers",
-    "browserRequirements": "Requires JavaScript. Compatible with Chrome, Firefox, Safari, and Edge on desktop and mobile.",
-    "softwareVersion": "1.0",
-    "inLanguage": "en",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD",
-      "description": "Free to use — no account or registration required"
-    },
-    "featureList": [
-      "Download YouTube videos in HD, 1080p, 1440p 2K and 2160p 4K",
-      "Convert YouTube to MP3 audio",
-      "Convert YouTube to MP4 video",
-      "Download from TikTok, Instagram, Twitter, Facebook, Vimeo and Dailymotion",
-      "Supports 1000+ video platforms",
-      "No registration or account required",
-      "Multiple quality options for every video",
-      "Audio-only downloads in MP3 and M4A format",
-      "Completely free with no download limits",
-      "Works on desktop and mobile browsers"
-    ],
-    "screenshot": "https://anydown.silverfoxdynamics.com/og-image.png",
-    "image": "https://anydown.silverfoxdynamics.com/og-image.png",
-    "thumbnailUrl": "https://anydown.silverfoxdynamics.com/og-image.png",
-    "creator": {
-      "@type": "Organization",
-      "name": "SilverFox Dynamics",
-      "url": "https://silverfoxdynamics.com"
-    }
-  }
-  </script>
-
-  <!-- 2. Organization -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "SilverFox Dynamics",
-    "url": "https://silverfoxdynamics.com",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://anydown.silverfoxdynamics.com/favicon.png"
-    },
-    "foundingDate": "2024",
-    "description": "SilverFox Dynamics builds free web tools and mobile apps for everyday users.",
-    "sameAs": [
-      "https://anydown.silverfoxdynamics.com",
-      "https://play.google.com/store/apps/details?id=com.any.down.video.downloader.videodownloader"
-    ]
-  }
-  </script>
-
-  <!-- 3. FAQPage -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "How do I download a YouTube video?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Copy the YouTube video URL, paste it into the AnyDown input bar, click Fetch, then choose your preferred quality — from 360p up to 4K — and click the download button. No account needed."
-        }
+        "@type": "Organization",
+        "@id": "https://anydown.silverfoxdynamics.com/#org",
+        "name": "SilverFox Dynamics",
+        "url": "https://silverfoxdynamics.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://anydown.silverfoxdynamics.com/icons/launchericon-512x512.png",
+          "width": 512,
+          "height": 512
+        },
+        "description": "SilverFox Dynamics builds free web tools and mobile apps for everyday users, including the AnyDown video downloader."
       },
       {
-        "@type": "Question",
-        "name": "Can I convert YouTube videos to MP3?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. After pasting a YouTube link and clicking Fetch, select the Audio MP3 or M4A format option to download just the audio track with no video included."
-        }
+        "@type": "WebSite",
+        "@id": "https://anydown.silverfoxdynamics.com/#website",
+        "url": "https://anydown.silverfoxdynamics.com/",
+        "name": "AnyDown",
+        "alternateName": ["AnyDown Video Downloader", "AD-YT"],
+        "inLanguage": "en",
+        "publisher": { "@id": "https://anydown.silverfoxdynamics.com/#org" }
       },
       {
-        "@type": "Question",
-        "name": "Is AnyDown free to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. AnyDown is completely free. No registration, no account and no subscription required. Paste a video link, choose a quality, and download."
-        }
+        "@type": "WebPage",
+        "@id": "https://anydown.silverfoxdynamics.com/#webpage",
+        "url": "https://anydown.silverfoxdynamics.com/",
+        "name": "AnyDown – Free YouTube Video Downloader & AD-YT Android APK",
+        "description": "Free online video downloader for YouTube, TikTok, Instagram and 1000+ sites, plus AD-YT, the YouTube-unlocked AnyDown APK for Android.",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://anydown.silverfoxdynamics.com/#website" },
+        "about": [
+          { "@id": "https://anydown.silverfoxdynamics.com/#webapp" },
+          { "@id": "https://anydown.silverfoxdynamics.com/#ad-yt" }
+        ],
+        "primaryImageOfPage": "https://anydown.silverfoxdynamics.com/og-image.png",
+        "dateModified": "2026-11-30"
       },
       {
-        "@type": "Question",
-        "name": "What video quality options are available?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "AnyDown shows every available quality for each video, including 360p, 480p, 720p HD, 1080p Full HD, 1440p 2K and 2160p 4K. The options shown depend on what the source platform offers for that specific video."
-        }
+        "@type": "WebApplication",
+        "@id": "https://anydown.silverfoxdynamics.com/#webapp",
+        "name": "AnyDown Web Video Downloader",
+        "url": "https://anydown.silverfoxdynamics.com/",
+        "description": "Browser-based video downloader. Paste a video link, choose from the resolutions the source provides, and download MP4 video or audio-only files. No account required.",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Video Downloader",
+        "operatingSystem": "Any (modern web browser)",
+        "browserRequirements": "Requires JavaScript. Works in current Chrome, Firefox, Safari and Edge on desktop and mobile.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Download video as MP4 in every resolution the source offers, e.g. 360p, 480p, 720p, 1080p, 1440p and 2160p (4K)",
+          "Audio-only download in the source audio format (typically M4A)",
+          "Supports YouTube, TikTok, Instagram, Twitter/X, Facebook, Vimeo, Dailymotion, Reddit, Twitch, SoundCloud, Bilibili and many more sites",
+          "No registration or account required",
+          "Installable as a Progressive Web App (PWA)"
+        ],
+        "screenshot": "https://anydown.silverfoxdynamics.com/screenshot.png",
+        "image": "https://anydown.silverfoxdynamics.com/og-image.png",
+        "publisher": { "@id": "https://anydown.silverfoxdynamics.com/#org" }
       },
       {
-        "@type": "Question",
-        "name": "Which platforms does AnyDown support?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "AnyDown supports over 1000 video sites including YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion, Reddit, Twitch and many more."
-        }
+        "@type": "MobileApplication",
+        "@id": "https://anydown.silverfoxdynamics.com/#ad-yt",
+        "name": "AD-YT – AnyDown YouTube Unlocked Version",
+        "alternateName": ["AD-YT", "AnyDown APK", "AnyDown YouTube Unlocked"],
+        "description": "Direct-download Android APK of AnyDown that supports YouTube in addition to other supported platforms. Distributed through GitHub Releases, not through Google Play.",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Video Downloader",
+        "operatingSystem": "Android 7.0 or later",
+        "softwareRequirements": "64-bit ARM device (arm64-v8a)",
+        "softwareVersion": "1.0",
+        "datePublished": "2026-11-30",
+        "fileSize": "51.6 MB",
+        "downloadUrl": "https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1.0/AD-YT-v1.0.apk",
+        "installUrl": "https://github.com/abdulmughees00090/anydown-frontend/releases/tag/v1.0",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Downloads YouTube videos (YT Unlocked)",
+          "Downloads from other platforms supported by the open-source yt-dlp engine",
+          "Lists every resolution the source provides and saves video as MP4",
+          "Saves files to the device Downloads folder with progress notifications",
+          "Built-in list of saved videos with share and delete actions",
+          "Installs alongside the Google Play version (separate package name)"
+        ],
+        "publisher": { "@id": "https://anydown.silverfoxdynamics.com/#org" }
       },
       {
-        "@type": "Question",
-        "name": "How do I download YouTube videos in HD or 4K?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "After fetching a YouTube link, select 1080p for Full HD, 1440p for 2K or 2160p for 4K from the quality list. Higher resolutions are labelled with an HD or 4K badge and are only shown when the original upload supports them."
-        }
+        "@type": "MobileApplication",
+        "@id": "https://anydown.silverfoxdynamics.com/#play-app",
+        "name": "AnyDown – Video Downloader (Google Play version)",
+        "description": "The AnyDown app distributed on Google Play. It downloads videos from supported platforms but does not support YouTube downloads (YT Locked).",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Android",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.any.down.video.downloader.videodownloader",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@id": "https://anydown.silverfoxdynamics.com/#org" }
       },
       {
-        "@type": "Question",
-        "name": "Do I need to install software or a browser extension?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. AnyDown is fully browser-based — no software, extensions or plugins required. Open the website, paste your link and download. A free Android app is also available for YouTube downloads on mobile."
-        }
-      }
-    ]
-  }
-  </script>
-
-  <!-- 4. BreadcrumbList -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "AnyDown – Free YouTube Video Downloader",
-        "item": "https://anydown.silverfoxdynamics.com/"
+        "@type": "FAQPage",
+        "@id": "https://anydown.silverfoxdynamics.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I download a YouTube video?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Copy the YouTube video URL, paste it into the AnyDown input bar, click Fetch, choose a quality and press the download button. If the web server is temporarily unable to reach YouTube, use the AD-YT Android APK, which downloads YouTube videos directly on your phone." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between the Google Play version and the AD-YT APK?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The AnyDown app on Google Play is YT Locked: it does not support YouTube downloads. AD-YT (YouTube Unlocked Version) is a separate APK distributed only through GitHub Releases. It supports YouTube as well as the other supported platforms, and it uses a different package name, so both apps can be installed on the same phone." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Android show a warning when I install the AD-YT APK?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Android shows a standard warning for any app installed from outside Google Play. To install AD-YT you need to allow your browser or file manager to install unknown apps. You can compare the SHA-256 checksum of the downloaded file with the one published on this page and on the GitHub release before installing." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Android devices can run AD-YT?",
+            "acceptedAnswer": { "@type": "Answer", "text": "AD-YT v1.0 requires Android 7.0 or later and a 64-bit ARM (arm64-v8a) processor, which covers most Android phones released in recent years. Devices with only a 32-bit processor are not supported by this release." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download only the audio?",
+            "acceptedAnswer": { "@type": "Answer", "text": "On the website, yes: after fetching a link, choose one of the Audio options to download only the audio track in the format the source provides, usually M4A. The audio is not converted to MP3. The AD-YT Android app currently saves videos as MP4." }
+          },
+          {
+            "@type": "Question",
+            "name": "What video qualities are available?",
+            "acceptedAnswer": { "@type": "Answer", "text": "AnyDown lists every resolution the source offers for that video, for example 360p, 480p, 720p, 1080p, 1440p and 2160p (4K). Higher options appear only when the original upload supports them." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms does AnyDown support?",
+            "acceptedAnswer": { "@type": "Answer", "text": "AnyDown supports YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion, Reddit, Twitch, SoundCloud, Bilibili and many more sites. YouTube downloads in the Android app are available only in the AD-YT APK, not in the Google Play version." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is AnyDown free to use?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The website and both Android apps are free and need no account. AnyDown is supported by ads; in AD-YT, higher-quality downloads (720p and above, or the best option when a video has nothing above 720p) open a sponsor page in your browser before the download starts." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything to use the website?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The AnyDown website runs in your browser with no extensions or plugins. Installing an Android app is optional." }
+          }
+        ]
       }
     ]
   }
@@ -294,7 +300,9 @@
     </script>
   -->
 
-  <link rel="icon" href="favicon.png" type="image/x-icon" />
+  <link rel="icon" href="/icons/launchericon-48x48.png" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/icons/launchericon-192x192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/icons/launchericon-192x192.png" />
   <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="manifest" href="/manifest.json">
@@ -694,6 +702,7 @@
     .wrapper > .platforms-strip     { order: 8; }
     .wrapper > .faq-section         { order: 9; }
     .wrapper > .app-banner          { order: 10; }
+    .wrapper > .compare-section     { order: 11; }
     .wrapper > .desktop-banner-wrap { order: 11; }
     .wrapper > .footer              { order: 12; }
 
@@ -709,6 +718,7 @@
       .wrapper > .platforms-strip     { order: 8; }
       .wrapper > .faq-section         { order: 9; }
       .wrapper > .app-banner          { order: 10; }
+    .wrapper > .compare-section     { order: 11; }
       .wrapper > .desktop-banner-wrap { order: 11; }
       .wrapper > .footer              { order: 12; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
     }
@@ -911,6 +921,128 @@
       }
     }
 
+    /* ── Comparison Table & App Specs Section ───────────────── */
+    .compare-section {
+      padding: 32px 24px 20px;
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 14px;
+      border: 1px solid rgba(232, 184, 0, 0.15);
+      background: rgba(255, 255, 255, 0.02);
+      margin-bottom: 24px;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+    .compare-table th {
+      background: rgba(232, 184, 0, 0.08);
+      color: #E8B800;
+      font-weight: 600;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(232, 184, 0, 0.15);
+      white-space: nowrap;
+    }
+    .compare-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: rgba(240, 232, 204, 0.7);
+      line-height: 1.45;
+    }
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+    .compare-table .feature-col {
+      font-weight: 500;
+      color: #f0e8cc;
+      white-space: nowrap;
+    }
+    .compare-table .badge-active {
+      color: #4cd964;
+      font-weight: 600;
+    }
+    .compare-table .badge-locked {
+      color: #ff6b6b;
+      font-weight: 500;
+    }
+
+    /* App Specs Card */
+    .specs-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(232, 184, 0, 0.15);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-top: 20px;
+    }
+    .specs-card h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #E8B800;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 18px;
+    }
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .spec-label {
+      font-size: 0.72rem;
+      color: rgba(240, 232, 204, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .spec-val {
+      font-size: 0.84rem;
+      color: #f0e8cc;
+      font-weight: 500;
+      word-break: break-all;
+    }
+    .spec-val code {
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      color: #E8B800;
+      background: rgba(232, 184, 0, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .security-notice-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(232, 184, 0, 0.06);
+      border-left: 3px solid #E8B800;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.78rem;
+      color: rgba(240, 232, 204, 0.65);
+      line-height: 1.5;
+    }
+    .security-notice-box strong {
+      color: #E8B800;
+    }
+    @media (max-width: 480px) {
+      .specs-grid { grid-template-columns: 1fr; gap: 10px; }
+      .compare-section { padding: 24px 16px 16px; }
+      .specs-card { padding: 16px 14px; }
+    }
+
   </style>
 </head>
 <body>
@@ -962,12 +1094,12 @@
 
     <header class="header" role="banner">
       <div class="logo-mark" onclick="location.reload();" style="cursor: pointer;" title="Refresh page">
-        <img src="favicon.png" alt="AnyDown logo" class="favicon-img" onerror="this.style.display='none'" />
+        <img src="/icons/launchericon-192x192.png" alt="AnyDown logo" class="favicon-img" width="52" height="52" fetchpriority="high" onerror="this.style.display='none'" />
         <span class="logo-fallback">▼</span>
       </div>
       <h1 class="brand">AnyDown</h1>
-      <p class="tagline">Free YouTube Video Downloader &amp; MP3 Converter</p>
-      <p class="seo-sub-tagline">YouTube to MP4 &nbsp;·&nbsp; YouTube to MP3 &nbsp;·&nbsp; HD &amp; 4K &nbsp;·&nbsp; 1000+ Sites</p>
+      <p class="tagline">Free YouTube &amp; Online Video Downloader</p>
+      <p class="seo-sub-tagline">MP4 up to 4K &nbsp;·&nbsp; Audio only &nbsp;·&nbsp; 1000+ Sites &nbsp;·&nbsp; <a href="#android-app" style="color: inherit;">AD-YT Android APK</a></p>
     </header>
 
     <!-- Mobile / Android Native App Prompt -->
@@ -1063,9 +1195,9 @@
         <div class="yt-busy-card">
           <div class="yt-busy-icon"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="44"><rect width="48" height="48" rx="12" fill="#E8B800" opacity="0.12"/><path d="M34.5 16.8C34.2 15.7 33.3 14.8 32.2 14.5C30.2 14 24 14 24 14C24 14 17.8 14 15.8 14.5C14.7 14.8 13.8 15.7 13.5 16.8C13 18.8 13 24 13 24C13 24 13 29.2 13.5 31.2C13.8 32.3 14.7 33.2 15.8 33.5C17.8 34 24 34 24 34C24 34 30.2 34 32.2 33.5C33.3 33.2 34.2 32.3 34.5 31.2C35 29.2 35 24 35 24C35 24 35 18.8 34.5 16.8Z" fill="#E8B800"/><path d="M21 28.5L28.5 24L21 19.5V28.5Z" fill="#0A0A0A"/></svg></div>
           <h3 class="yt-busy-title">YouTube is a bit busy right now</h3>
-          <p class="yt-busy-desc">Our web server can't reach YouTube at the moment due to platform access restrictions. For seamless YouTube downloads, use our free Android app — it works perfectly.</p>
-          <a href="https://play.google.com/store/apps/details?id=com.any.down.video.downloader.videodownloader" target="_blank" rel="noopener noreferrer" class="playstore-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.98.2l12.49-11.9-3.47-3.47L3.18 23.76zM.48 1.6A1.5 1.5 0 0 0 0 2.7v18.6c0 .43.17.83.48 1.1l.08.08 10.43-10.43v-.25L.56 1.52.48 1.6zM22.3 10.5l-2.97-1.69-3.3 3.14 3.3 3.15 3-1.71c.85-.48.85-1.27-.03-1.89zM4.16.24L16.65 12.1l-3.47 3.47L3.18.44A1.2 1.2 0 0 1 4.16.24z"/></svg>Get it on Google Play</a>
-          <p class="yt-busy-hint">Free · No ads · Works on all Android devices</p>
+          <p class="yt-busy-desc">Our web server can't reach YouTube at the moment due to platform access restrictions. On Android, the AD-YT app (YouTube Unlocked Version) downloads YouTube videos directly on your phone.</p>
+          <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1.0/AD-YT-v1.0.apk" download="AD-YT-v1.0.apk" class="playstore-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round"/></svg>Download APK (YT Unlocked)</a>
+          <p class="yt-busy-hint">Free · Android 7.0+ · Not available on Google Play · <a href="#android-app" style="color: inherit;">Details</a></p>
         </div>
       </div>
       <div class="state-yt-busy" id="stateIgBusy" hidden>
@@ -1074,7 +1206,7 @@
           <h3 class="yt-busy-title">Instagram is a bit busy right now</h3>
           <p class="yt-busy-desc">Our web server can't reach Instagram at the moment due to platform rate limits. For seamless Instagram downloads, use our free Android app — it works perfectly.</p>
           <a href="https://play.google.com/store/apps/details?id=com.any.down.video.downloader.videodownloader" target="_blank" rel="noopener noreferrer" class="playstore-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.98.2l12.49-11.9-3.47-3.47L3.18 23.76zM.48 1.6A1.5 1.5 0 0 0 0 2.7v18.6c0 .43.17.83.48 1.1l.08.08 10.43-10.43v-.25L.56 1.52.48 1.6zM22.3 10.5l-2.97-1.69-3.3 3.14 3.3 3.15 3-1.71c.85-.48.85-1.27-.03-1.89zM4.16.24L16.65 12.1l-3.47 3.47L3.18.44A1.2 1.2 0 0 1 4.16.24z"/></svg>Get it on Google Play</a>
-          <p class="yt-busy-hint">Free · No ads · Works on all Android devices</p>
+          <p class="yt-busy-hint">Free · Android app on Google Play</p>
         </div>
       </div>
       <div class="result-card" id="resultCard" hidden>
@@ -1109,28 +1241,28 @@
     <!-- SEO: Features Section                        -->
     <!-- ============================================ -->
     <section class="seo-features" aria-label="Features">
-      <h2 class="seo-section-title">YouTube Downloader &amp; Video Converter</h2>
-      <p class="seo-section-desc">AnyDown is a free online video downloader. Paste any video link, choose your quality, and save it — no account, no software, no limits.</p>
+      <h2 class="seo-section-title">High-Quality Video &amp; Audio Downloader</h2>
+      <p class="seo-section-desc">AnyDown provides fast online media extraction for personal offline access. Save videos in original MP4 resolution or extract crystal clear M4A audio streams — completely free.</p>
       <div class="features-grid">
         <div class="feature-item">
           <div class="feature-icon">📥</div>
-          <h3>YouTube to MP4</h3>
-          <p>Download YouTube videos in HD, Full HD, 2K and 4K quality. Every available resolution, automatically listed.</p>
+          <h3>MP4 Video up to 4K</h3>
+          <p>Download video files in 720p HD, 1080p Full HD, 1440p 2K, and 2160p 4K resolutions. Automatic stream detection displays every resolution provided by the creator.</p>
         </div>
         <div class="feature-item">
           <div class="feature-icon">🎵</div>
-          <h3>YouTube to MP3</h3>
-          <p>Extract audio from any YouTube video. Download as MP3 or M4A — the fastest YouTube to MP3 converter online.</p>
+          <h3>Audio Track Extraction</h3>
+          <p>Extract native audio streams in high-bitrate M4A format without recompression loss. Fast, direct, and ideal for podcasts, music clips, and speeches.</p>
         </div>
         <div class="feature-item">
           <div class="feature-icon">⚡</div>
-          <h3>1000+ Platforms</h3>
-          <p>Beyond YouTube — download from TikTok, Instagram, Twitter/X, Facebook, Vimeo, Dailymotion and thousands more.</p>
+          <h3>1000+ Platforms Supported</h3>
+          <p>Seamlessly download media from YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion, Reddit, Twitch clips, and thousands more.</p>
         </div>
         <div class="feature-item">
-          <div class="feature-icon">🆓</div>
-          <h3>Always Free</h3>
-          <p>No sign-up. No subscription. No download cap. AnyDown is 100% free and works on any device with a browser.</p>
+          <div class="feature-icon">📱</div>
+          <h3>AD-YT Android Companion</h3>
+          <p>Need offline YouTube downloads without browser limits? Download our native Android APK (AD-YT) powered by client-side yt-dlp.</p>
         </div>
       </div>
     </section>
@@ -1154,55 +1286,55 @@
     <!-- ============================================ -->
     <!-- SEO: FAQ Section                             -->
     <!-- ============================================ -->
-    <section class="faq-section" aria-label="Frequently Asked Questions">
+    <section class="faq-section" id="faq" aria-label="Frequently Asked Questions">
       <h2 class="seo-section-title">Frequently Asked Questions</h2>
       <div class="faq-list">
 
         <details class="faq-item">
           <summary>How do I download a YouTube video?</summary>
-          <p class="faq-answer">Copy the YouTube video URL, paste it into the AnyDown input bar, click <strong>Fetch</strong>, then choose your preferred quality — from 360p up to 4K — and hit the download button. No account needed.</p>
+          <p class="faq-answer">Copy the YouTube video URL, paste it into the AnyDown search bar, and click <strong>Fetch</strong>. Choose your preferred quality (from 360p up to 4K MP4) and click download. For uninterrupted mobile downloads on Android, use our native <a href="#android-app" style="color: #E8B800;">AD-YT Android APK</a>.</p>
         </details>
 
         <details class="faq-item">
-          <summary>Can I convert YouTube to MP3?</summary>
-          <p class="faq-answer">Yes. After pasting a YouTube link and clicking Fetch, select the <strong>Audio MP3</strong> or M4A format option to download just the audio track — no video included.</p>
+          <summary>Can I extract audio from YouTube videos?</summary>
+          <p class="faq-answer">Yes. After fetching video details, choose the <strong>Audio</strong> (M4A) format option to save the high-bitrate audio stream directly without video.</p>
         </details>
 
         <details class="faq-item">
-          <summary>What video qualities are available?</summary>
-          <p class="faq-answer">AnyDown shows every available quality for each video: 360p, 480p, 720p HD, 1080p Full HD, 1440p 2K and 2160p 4K. Higher resolutions are shown with an <strong>HD</strong> or <strong>4K</strong> badge and depend on the original upload quality.</p>
+          <summary>What video resolutions are supported?</summary>
+          <p class="faq-answer">AnyDown displays every available video resolution for each URL: 360p, 480p, 720p HD, 1080p Full HD, 1440p 2K, and 2160p 4K UHD. Video streams are delivered in standard MP4 format.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the difference between AnyDown on Google Play and the AD-YT APK?</summary>
+          <p class="faq-answer">Due to Google Play Store developer guidelines, the Play Store version of AnyDown has YouTube downloading disabled (YouTube Locked). The direct-distribution <strong>AD-YT APK (YouTube Unlocked Version)</strong> runs phone-side yt-dlp to support full-speed YouTube downloads directly on your Android device.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why does Android show a warning when installing the AD-YT APK?</summary>
+          <p class="faq-answer">When installing applications outside the Google Play Store, Android displays a standard security prompt saying <em>"File might be harmful"</em> or asking permission to install unknown apps. This is standard OS behavior for all sideloaded apps. The APK is safe, verified, and hosted directly on GitHub Releases.</p>
         </details>
 
         <details class="faq-item">
           <summary>Which platforms does AnyDown support?</summary>
-          <p class="faq-answer">AnyDown supports over 1000 video sites including YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion, Reddit, Twitch, SoundCloud, Bilibili and many more.</p>
+          <p class="faq-answer">AnyDown supports over 1000 media platforms, including YouTube, Instagram Reels, TikTok (no watermark), Twitter/X, Facebook, Vimeo, Dailymotion, Reddit, Twitch clips, and Bilibili.</p>
         </details>
 
         <details class="faq-item">
           <summary>Is AnyDown free to use?</summary>
-          <p class="faq-answer">Yes — completely free. No registration, no account and no subscription. Paste your link, pick a quality, and download.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Do I need to install anything?</summary>
-          <p class="faq-answer">No. AnyDown runs entirely in your browser — no software, browser extensions or plugins required. A free <strong>Android app</strong> is also available for seamless YouTube downloads on mobile.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>How do I download a YouTube video in 4K?</summary>
-          <p class="faq-answer">Paste the YouTube video URL, click Fetch, and select the <strong>2160p</strong> (4K) option if it appears. 4K quality is listed only when the original video was uploaded in 4K.</p>
+          <p class="faq-answer">Yes, AnyDown is 100% free with no registration, subscription fees, or hidden payment barriers.</p>
         </details>
 
       </div>
     </section>
 
     <!-- App Banner -->
-    <section class="app-banner" aria-label="Download the Android app">
+    <section class="app-banner" id="android-app" aria-label="Download the Android app">
       <div class="app-banner-inner">
         <div class="app-banner-text">
           <p class="app-banner-eyebrow">▼ Android App</p>
-          <h2 class="app-banner-title">Download even faster with our app</h2>
-          <p class="app-banner-desc">YouTube, Instagram, TikTok and 1000+ sites — all working seamlessly on your device. Save videos for offline use. Just paste and download.</p>
+          <h2 class="app-banner-title">Download faster with AD-YT (YouTube Unlocked)</h2>
+          <p class="app-banner-desc">YouTube, Instagram, TikTok and 1000+ sites working seamlessly on your Android phone. Client-side extraction, background downloads, and offline playback.</p>
           <div class="app-banner-actions">
             <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1.0/AD-YT-v1.0.apk"
                download="AD-YT-v1.0.apk"
@@ -1230,6 +1362,115 @@
       </div>
     </section>
 
+
+    <!-- ============================================ -->
+    <!-- SEO: Comparison & Architecture Section       -->
+    <!-- ============================================ -->
+    <section class="compare-section" aria-label="Version comparison and specifications">
+      <h2 class="seo-section-title">Web vs. Play Store vs. AD-YT APK</h2>
+      <p class="seo-section-desc">Choose the right version for your needs. The standalone AD-YT Android APK operates client-side yt-dlp to deliver uninterrupted YouTube downloads.</p>
+
+      <div class="table-container">
+        <table class="compare-table" aria-label="AnyDown Version Comparison Table">
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col">AnyDown Web</th>
+              <th scope="col">Play Store (YT Locked)</th>
+              <th scope="col">AD-YT APK (YT Unlocked)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feature-col">YouTube Downloads</td>
+              <td>Supported (Subject to server rate-limits)</td>
+              <td><span class="badge-locked">✖ Not Available</span></td>
+              <td><span class="badge-active">✔ Full Speed (Direct)</span></td>
+            </tr>
+            <tr>
+              <td class="feature-col">1000+ Other Sites (IG, TikTok)</td>
+              <td><span class="badge-active">✔ Supported</span></td>
+              <td><span class="badge-active">✔ Supported</span></td>
+              <td><span class="badge-active">✔ Supported</span></td>
+            </tr>
+            <tr>
+              <td class="feature-col">Max Video Quality</td>
+              <td>Up to 4K (2160p) MP4</td>
+              <td>Up to 1080p MP4</td>
+              <td>Up to 4K (2160p) MP4</td>
+            </tr>
+            <tr>
+              <td class="feature-col">Audio Extraction</td>
+              <td>M4A High-Bitrate</td>
+              <td>M4A High-Bitrate</td>
+              <td>M4A High-Bitrate</td>
+            </tr>
+            <tr>
+              <td class="feature-col">Core Download Engine</td>
+              <td>Server API</td>
+              <td>Client yt-dlp core</td>
+              <td>Client yt-dlp core</td>
+            </tr>
+            <tr>
+              <td class="feature-col">Installation Required</td>
+              <td>None (Runs in browser)</td>
+              <td>Install via Play Store</td>
+              <td>Direct APK Sideload</td>
+            </tr>
+            <tr>
+              <td class="feature-col">Price &amp; Subscription</td>
+              <td>100% Free</td>
+              <td>100% Free</td>
+              <td>100% Free</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- APK Transparency & Technical Specs Card -->
+      <div class="specs-card" id="apk-specs">
+        <h3>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          AD-YT Native Android APK Specifications
+        </h3>
+        <div class="specs-grid">
+          <div class="spec-item">
+            <span class="spec-label">Version</span>
+            <span class="spec-val">v1.0 (Stable Release)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Package Name</span>
+            <span class="spec-val"><code>com.any.down.video.downloader.videodownloader.direct</code></span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Architecture</span>
+            <span class="spec-val">ARM 64-bit (arm64-v8a)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">File Size</span>
+            <span class="spec-val">51.64 MB (54,148,690 bytes)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">OS Compatibility</span>
+            <span class="spec-val">Android 7.0 (API 24) to Android 16</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Hosting &amp; Source</span>
+            <span class="spec-val">Hosted via official GitHub Releases</span>
+          </div>
+          <div class="spec-item" style="grid-column: 1 / -1;">
+            <span class="spec-label">SHA-256 Checksum</span>
+            <span class="spec-val"><code>B39834E6D5145663C582EB07DFE994D801AF2A71268B0E430CC352DEFC5C7FB9</code></span>
+          </div>
+        </div>
+
+        <div class="security-notice-box">
+          <strong>Security Notice:</strong> When installing AD-YT outside Google Play, Android may show a standard prompt saying <em>"File might be harmful"</em> or asking permission to install unknown apps. This is standard Android security for sideloaded APKs. This build is clean, transparently hosted on GitHub, and contains no malware.
+        </div>
+      </div>
+    </section>
+
+
     <!-- Desktop Banner -->
     <div class="ad-slot desktop-banner-wrap" aria-hidden="true">
       <div class="ad-label">Ad</div>
@@ -1248,8 +1489,8 @@
     </div>
 
     <footer class="footer" role="contentinfo">
-      <p>AnyDown &copy; 2025 &nbsp;·&nbsp; Free YouTube Video Downloader &amp; MP3 Converter</p>
-      <p class="footer-keywords">YouTube to MP3 &nbsp;·&nbsp; YouTube to MP4 &nbsp;·&nbsp; HD Video Downloader &nbsp;·&nbsp; Download YouTube Videos Free &nbsp;·&nbsp; Online Video Downloader</p>
+      <p>AnyDown &copy; 2026 &nbsp;·&nbsp; Free YouTube &amp; Online Video Downloader &nbsp;·&nbsp; AD-YT Android APK</p>
+      <p class="footer-keywords">YouTube Video Downloader &nbsp;·&nbsp; YouTube to MP4 &nbsp;·&nbsp; 4K Video Downloader &nbsp;·&nbsp; Audio Stream Extraction &nbsp;·&nbsp; AD-YT APK (YouTube Unlocked)</p>
       <p class="footer-legal">For personal use only. Respect content creators' rights. AnyDown is not affiliated with YouTube, Google, Instagram, TikTok or any other platform referenced on this site.</p>
     </footer>
 

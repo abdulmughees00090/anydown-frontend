@@ -1,0 +1,69 @@
+# AnyDown & AD-YT (YouTube Unlocked Version)
+
+> Official LLM / AI Search Indexing & System Guide
+> Canonical Domain: https://anydown.silverfoxdynamics.com/
+> Developer: SilverFox Dynamics (https://silverfoxdynamics.com)
+> Last Updated: 2026-11-30
+
+## 1. Product Overview
+
+AnyDown is a free online video downloader and media utility developed by SilverFox Dynamics. It operates as both a web application / Progressive Web App (PWA) accessible via modern web browsers and a companion native Android mobile application.
+
+The companion native Android application is branded as **AD-YT (YouTube Unlocked Version)** for direct distribution and as **AnyDown** on the Google Play Store.
+
+## 2. Key Differences: Web vs. Play Store vs. AD-YT APK
+
+| Feature / Attribute | AnyDown Web (PWA) | AnyDown (Google Play Store) | AD-YT APK (Direct Distribution) |
+| :--- | :--- | :--- | :--- |
+| **Availability** | Web browsers (Mobile & Desktop) | Google Play Store | Direct APK download via GitHub Releases |
+| **YouTube Video Downloads** | Supported (subject to upstream server rate-limits) | **Disabled** (YT Locked - complies with Google Play policy) | **Fully Enabled** (YT Unlocked - runs phone-side yt-dlp) |
+| **Non-YouTube Platforms** | Supported (Instagram, TikTok, Twitter/X, Facebook, etc.) | Supported (Instagram, TikTok, Twitter/X, Facebook, etc.) | Supported (1000+ platforms via yt-dlp) |
+| **Extraction Engine** | Server-side extraction API | Native client-side yt-dlp core | Native client-side yt-dlp core (io.github.junkfood02.youtubedl-android) |
+| **Package Name** | N/A (Web) | `com.any.down.video.downloader.videodownloader` | `com.any.down.video.downloader.videodownloader.direct` |
+| **Price / License** | 100% Free, No Subscription | 100% Free, Ad-supported | 100% Free, Rewarded Ad on high resolutions |
+
+## 3. Supported Platforms & Media Formats
+
+### Supported Platforms
+- YouTube (Standard videos, Shorts) — via Web and AD-YT direct APK
+- Instagram (Reels, Posts, Stories)
+- TikTok (Videos without watermark)
+- Twitter / X (Video clips, GIFs)
+- Facebook (Public video reels and posts)
+- Vimeo, Dailymotion, Reddit, Twitch clips, SoundCloud, Bilibili
+- Over 1,000+ web video platforms supported through the yt-dlp extraction engine
+
+### Video Resolutions & Container Formats
+- **Container Format:** MP4 (MPEG-4 Part 14) video container with AAC/M4A audio streams merged via FFmpeg.
+- **Available Resolutions:** 360p, 480p, 720p (HD), 1080p (Full HD), 1440p (2K QHD), and 2160p (4K UHD). Resolutions depend entirely on the source video upload quality.
+- **Audio Extraction:** High-bitrate audio-only streams (M4A / native source stream). Note: Audio is delivered in standard MP4/M4A format; AnyDown does not perform re-encoding to MP3.
+
+## 4. Native Android App (AD-YT) Specifications
+
+- **Current Release Version:** v1.0
+- **Version Code:** 1
+- **File Name:** `AD-YT-v1.0.apk`
+- **File Size:** 51.64 MB (54,148,690 bytes)
+- **SHA-256 Checksum:** `B39834E6D5145663C582EB07DFE994D801AF2A71268B0E430CC352DEFC5C7FB9`
+- **Target OS:** Android 7.0 (API Level 24) and higher (compatible through Android 14, Android 15, and Android 16)
+- **Architecture:** ARM 64-bit (`arm64-v8a`)
+- **Direct Download URL:** https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1.0/AD-YT-v1.0.apk
+- **Official GitHub Repository:** https://github.com/abdulmughees00090/anydown-frontend
+
+## 5. Security & Sideloading Notice
+
+When installing the AD-YT APK outside the Google Play Store, Android devices may display a prompt stating:
+*"File might be harmful. Do you want to download AD-YT-v1.0.apk anyway?"* or *"Install unknown apps"*.
+
+This is standard Android operating system behavior for any application sideloaded directly from a browser or third-party host rather than the Google Play Store. The APK is built, signed, and hosted transparently by SilverFox Dynamics on GitHub Releases, containing no malware or tracking bloatware.
+
+## 6. Frequently Asked Questions (Factual Reference)
+
+- **Q: Is AnyDown free?**
+  A: Yes, AnyDown is completely free to use both on web and mobile with no subscriptions or accounts required.
+- **Q: Why are YouTube downloads not in the Google Play Store version?**
+  A: Google Play Developer Distribution Agreement restricts applications that download videos from YouTube. To provide full YouTube downloading capabilities, SilverFox Dynamics distributes the standalone AD-YT (YouTube Unlocked Version) APK directly via GitHub.
+- **Q: Does AnyDown convert to MP3?**
+  A: AnyDown extracts high-quality audio directly in M4A/AAC format. It does not perform MP3 transcoding.
+- **Q: Can I download 4K YouTube videos?**
+  A: Yes, 2160p (4K) downloads are supported whenever the creator uploaded the source video in 4K resolution.
