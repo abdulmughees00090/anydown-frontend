@@ -976,71 +976,22 @@
       font-weight: 500;
     }
 
-    /* App Specs Card */
-    .specs-card {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(232, 184, 0, 0.15);
-      border-radius: 14px;
-      padding: 20px 22px;
-      margin-top: 20px;
-    }
-    .specs-card h3 {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #E8B800;
-      margin: 0 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px 18px;
-    }
-    .spec-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .spec-label {
-      font-size: 0.72rem;
-      color: rgba(240, 232, 204, 0.45);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .spec-val {
-      font-size: 0.84rem;
-      color: #f0e8cc;
-      font-weight: 500;
-      word-break: break-all;
-    }
-    .spec-val code {
-      font-family: 'Courier New', monospace;
-      font-size: 0.78rem;
-      color: #E8B800;
-      background: rgba(232, 184, 0, 0.08);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
     .security-notice-box {
       margin-top: 14px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       background: rgba(232, 184, 0, 0.06);
       border-left: 3px solid #E8B800;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.78rem;
-      color: rgba(240, 232, 204, 0.65);
-      line-height: 1.5;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.8rem;
+      color: rgba(240, 232, 204, 0.7);
+      line-height: 1.55;
     }
     .security-notice-box strong {
       color: #E8B800;
     }
     @media (max-width: 480px) {
-      .specs-grid { grid-template-columns: 1fr; gap: 10px; }
       .compare-section { padding: 24px 16px 16px; }
-      .specs-card { padding: 16px 14px; }
+      .security-notice-box { padding: 12px 14px; font-size: 0.78rem; }
     }
 
   </style>
@@ -1427,46 +1378,9 @@
         </table>
       </div>
 
-      <!-- APK Transparency & Technical Specs Card -->
-      <div class="specs-card" id="apk-specs">
-        <h3>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          AD-YT Native Android APK Specifications
-        </h3>
-        <div class="specs-grid">
-          <div class="spec-item">
-            <span class="spec-label">Version</span>
-            <span class="spec-val">v1.0 (Stable Release)</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-label">Package Name</span>
-            <span class="spec-val"><code>com.any.down.video.downloader.videodownloader.direct</code></span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-label">Architecture</span>
-            <span class="spec-val">ARM 64-bit (arm64-v8a)</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-label">File Size</span>
-            <span class="spec-val">51.64 MB (54,148,690 bytes)</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-label">OS Compatibility</span>
-            <span class="spec-val">Android 7.0 (API 24) to Android 16</span>
-          </div>
-          <div class="spec-item">
-            <span class="spec-label">Hosting &amp; Source</span>
-            <span class="spec-val">Hosted via official GitHub Releases</span>
-          </div>
-          <div class="spec-item" style="grid-column: 1 / -1;">
-            <span class="spec-label">SHA-256 Checksum</span>
-            <span class="spec-val"><code>B39834E6D5145663C582EB07DFE994D801AF2A71268B0E430CC352DEFC5C7FB9</code></span>
-          </div>
-        </div>
-
-        <div class="security-notice-box">
-          <strong>Security Notice:</strong> When installing AD-YT outside Google Play, Android may show a standard prompt saying <em>"File might be harmful"</em> or asking permission to install unknown apps. This is standard Android security for sideloaded APKs. This build is clean, transparently hosted on GitHub, and contains no malware.
-        </div>
+      <!-- Sideload Security Notice -->
+      <div class="security-notice-box" id="apk-specs">
+        <strong>Security Notice:</strong> When installing AD-YT outside Google Play, Android may show a standard prompt saying <em>"File might be harmful"</em> or asking permission to install unknown apps. This is standard Android security for sideloaded APKs. This build is clean, transparently hosted on GitHub, and contains no malware.
       </div>
     </section>
 
