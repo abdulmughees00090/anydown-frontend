@@ -25,6 +25,201 @@ const formatsGrid  = document.getElementById("formatsGrid");
 const SMARTLINK_URL = 'https://walkingdrunkard.com/hmsgefqpcn?key=4d6e7561a3b59bff0fdc75b8e69f21e9';
 
 /* ══════════════════════════════════════════════════════
+   BROWSER EXTENSION DETECTION & ROUTING (Steps 5 & 6)
+   Desktop install prompt breakpoint: 1024px (min-width: 1024px)
+══════════════════════════════════════════════════════ */
+const DESKTOP_EXT_BREAKPOINT_MQ = window.matchMedia("(min-width: 1024px)");
+let anydownExtInstalled = false;
+let anydownExtInfo = null;
+let extRequestSeq = 0;
+const extPendingRequests = new Map();
+
+function updateDesktopExtCallout() {
+  const callout = document.getElementById("desktopExtCallout");
+  if (!callout) return;
+  const shouldShow = DESKTOP_EXT_BREAKPOINT_MQ.matches && !anydownExtInstalled;
+  callout.hidden = !shouldShow;
+  callout.classList.toggle("is-visible", shouldShow);
+}
+
+window.addEventListener("message", (event) => {
+  if (event.source !== window) return;
+  const msg = event.data;
+  if (!msg || msg.source !== "anydown-extension" || !msg.type) return;
+
+  if (msg.type === "ANYDOWN_EXT_READY" || msg.type === "ANYDOWN_EXT_PONG") {
+    anydownExtInstalled = true;
+    anydownExtInfo = msg.payload || { installed: true };
+    updateDesktopExtCallout();
+  }
+
+  if (msg.requestId && extPendingRequests.has(msg.requestId)) {
+    const { resolve, timer } = extPendingRequests.get(msg.requestId);
+    clearTimeout(timer);
+    extPendingRequests.delete(msg.requestId);
+    resolve(msg.payload);
+  }
+});
+
+function sendToExtension(type, payload = {}, timeoutMs = 15000) {
+  return new Promise((resolve) => {
+    const requestId = `ad_req_${++extRequestSeq}_${Date.now()}`;
+    const timer = setTimeout(() => {
+      extPendingRequests.delete(requestId);
+      resolve(null);
+    }, timeoutMs);
+    extPendingRequests.set(requestId, { resolve, timer });
+    window.postMessage(
+      { source: "anydown-web", type, requestId, ...payload },
+      window.location.origin
+    );
+  });
+}
+
+async function initExtensionDetection() {
+  if (document.documentElement.dataset.anydownExtension) {
+    anydownExtInstalled = true;
+    anydownExtInfo = { installed: true, version: document.documentElement.dataset.anydownExtension };
+    updateDesktopExtCallout();
+    return;
+  }
+
+  // Ping extension via postMessage bridge (works on Chrome, Edge, and Firefox)
+  const pong = await sendToExtension("ANYDOWN_EXT_PING", {}, 450);
+  if (pong && pong.installed) {
+    anydownExtInstalled = true;
+    anydownExtInfo = pong;
+  }
+  updateDesktopExtCallout();
+}
+
+if (typeof DESKTOP_EXT_BREAKPOINT_MQ.addEventListener === "function") {
+  DESKTOP_EXT_BREAKPOINT_MQ.addEventListener("change", updateDesktopExtCallout);
+}
+initExtensionDetection();
+
+function isYouTubeUrl(rawUrl) {
+  try {
+    const u = new URL(rawUrl);
+    return /(^|\.)youtube\.com$/i.test(u.hostname) || /(^|\.)youtu\.be$/i.test(u.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function renderExtensionFormats(extData) {
+  formatsGrid.innerHTML = "";
+  const title = extData.title || "youtube-video";
+  const items = [];
+
+  // 1. Muxed (Video + Audio combined)
+  const muxed = (extData.muxedFormats || []).filter(f => f.url).sort((a, b) => (b.height || 0) - (a.height || 0));
+  for (const f of muxed) {
+    items.push({
+      label: f.qualityLabel || (f.height ? `${f.height}p` : "Standard"),
+      ext: f.ext || "mp4",
+      badge: "VIDEO+AUDIO",
+      filesize: f.contentLength || null,
+      url: f.url,
+      filename: `${title} (${f.qualityLabel || "mp4"}).${f.ext || "mp4"}`
+    });
+  }
+
+  // 2. Best Audio-only streams
+  const audios = (extData.adaptiveFormats || []).filter(f => f.kind === "audio" && f.url).sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+  const bestM4a = audios.find(a => a.ext === "m4a");
+  const bestWebm = audios.find(a => a.ext === "webm");
+  for (const a of [bestM4a, bestWebm].filter(Boolean)) {
+    items.push({
+      label: `Audio ${a.ext.toUpperCase()}`,
+      ext: a.ext,
+      badge: "AUDIO",
+      filesize: a.contentLength || null,
+      url: a.url,
+      filename: `${title} (audio).${a.ext}`
+    });
+  }
+
+  // 3. Higher-res Video-only adaptive streams (clearly badged)
+  const videos = (extData.adaptiveFormats || []).filter(f => f.kind === "video" && f.url && (f.height || 0) >= 480);
+  const byHeight = new Map();
+  for (const v of videos) {
+    const cur = byHeight.get(v.height);
+    if (!cur || (cur.ext !== "mp4" && v.ext === "mp4")) byHeight.set(v.height, v);
+  }
+  for (const h of Array.from(byHeight.keys()).sort((a, b) => b - a)) {
+    const v = byHeight.get(h);
+    items.push({
+      label: v.qualityLabel || `${h}p`,
+      ext: v.ext || "mp4",
+      badge: "VIDEO ONLY",
+      filesize: v.contentLength || null,
+      url: v.url,
+      filename: `${title} (${v.qualityLabel || h + "p"} video-only).${v.ext || "mp4"}`
+    });
+  }
+
+  if (!items.length) {
+    formatsGrid.innerHTML = `<p style="color:var(--text-secondary);font-size:.9rem;grid-column:1/-1">No downloadable formats found.</p>`;
+    return;
+  }
+
+  items.forEach(fmt => {
+    const item = document.createElement("div");
+    item.className = "format-item";
+
+    const info = document.createElement("div");
+    info.className = "format-info";
+
+    const ql = document.createElement("div");
+    ql.className = "format-quality";
+    ql.textContent = fmt.label;
+
+    if (fmt.badge) {
+      const badge = document.createElement("span");
+      badge.className = "format-badge";
+      badge.textContent = fmt.badge;
+      badge.style.cssText = "font-size:0.6rem;padding:2px 5px;border-radius:4px;background:rgba(232,184,0,0.2);color:#E8B800;margin-left:4px;font-weight:600;";
+      ql.appendChild(badge);
+    }
+
+    const extEl = document.createElement("div");
+    extEl.className = "format-ext";
+    extEl.textContent = fmt.ext.toUpperCase();
+
+    info.appendChild(ql);
+    info.appendChild(extEl);
+
+    if (fmt.filesize) {
+      const sz = document.createElement("div");
+      sz.className = "format-size";
+      sz.textContent = formatBytes(fmt.filesize);
+      info.appendChild(sz);
+    }
+
+    const dl = document.createElement("div");
+    dl.className = "dl-btn";
+    dl.title = "Download via AnyDown Extension";
+    dl.innerHTML = "↓";
+    dl.style.cursor = "pointer";
+    dl.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      // Route through extension (which opens SmartLink & downloads via user's browser)
+      sendToExtension("ANYDOWN_EXT_DOWNLOAD", {
+        url: fmt.url,
+        filename: fmt.filename,
+        ext: fmt.ext
+      }, 15000);
+    });
+
+    item.appendChild(info);
+    item.appendChild(dl);
+    formatsGrid.appendChild(item);
+  });
+}
+
+/* ══════════════════════════════════════════════════════
    WAITING MODAL
 ══════════════════════════════════════════════════════ */
 (function injectModal() {
@@ -414,6 +609,30 @@ async function fetchVideo() {
   fetchBtn.disabled = true;
 
   try {
+    // Step 6: When the AnyDown browser extension is installed, route YouTube
+    // downloads through the user's browser/IP instead of the backend.
+    if (anydownExtInstalled && isYouTubeUrl(rawUrl)) {
+      const extData = await sendToExtension("ANYDOWN_EXT_EXTRACT_YT", { url: rawUrl }, 15000);
+      if (extData && extData.ok) {
+        thumbImg.src           = extData.thumbnail || "";
+        thumbImg.alt           = extData.title     || "Video thumbnail";
+        videoTitle.textContent = extData.title     || "Untitled video";
+
+        const metaParts = [];
+        if (extData.uploader)   metaParts.push(extData.uploader);
+        if (extData.duration)   metaParts.push(fmtDuration(extData.duration));
+        if (extData.view_count) metaParts.push(fmtNumber(extData.view_count) + " views");
+        metaParts.push("via Extension");
+        videoMeta.textContent = metaParts.join("  ·  ");
+
+        renderExtensionFormats(extData);
+        showState("result");
+        resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      // If extension extraction failed (e.g. age-gated/unavailable), fall through to backend
+    }
+
     const res  = await fetch(`${API_BASE}/info?url=${encodeURIComponent(rawUrl)}`);
     const data = await res.json();
 
