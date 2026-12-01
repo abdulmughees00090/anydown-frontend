@@ -1,4 +1,4 @@
-/* AnyDown Browser Extension — Content Script
+/* AnyDown Browser Extension — Content Script (v1.0.1)
  *
  * Strictly limited to:
  * 1. Detecting playable videos on the current page (YouTube watch/shorts via
@@ -6,6 +6,8 @@
  *    network-detected direct video files from background.js).
  * 2. Showing a small, unobtrusive AnyDown download button on/near detected videos.
  * 3. Passing the user's chosen download URL to background.js.
+ *
+ * Trusted-Types safe: uses zero innerHTML assignments.
  */
 (function () {
   if (window.__anydownContentInitialized) return;
@@ -17,14 +19,55 @@
   // Never inject overlay download buttons on AnyDown's own website
   if (IS_ANYDOWN_SITE) return;
 
+  function isExtensionAlive() {
+    try {
+      return typeof chrome !== "undefined" && Boolean(chrome.runtime && chrome.runtime.id);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function safeSendMessage(payload, callback) {
+    if (!isExtensionAlive()) {
+      if (callback) callback(null);
+      return;
+    }
+    try {
+      chrome.runtime.sendMessage(payload, (res) => {
+        if (chrome.runtime.lastError) {
+          if (callback) callback(null);
+        } else {
+          if (callback) callback(res);
+        }
+      });
+    } catch (_) {
+      if (callback) callback(null);
+    }
+  }
+
   function formatBytes(bytes) {
     if (!bytes || bytes <= 0) return "";
     const mb = bytes / (1024 * 1024);
     return mb < 1024 ? `${mb.toFixed(1)} MB` : `${(mb / 1024).toFixed(2)} GB`;
   }
 
+  function createDownloadSvg() {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2.4");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", "M12 3v13m-5-4l5 5 5-5M4 20h16");
+    svg.appendChild(path);
+    return svg;
+  }
+
   /* ══════════════════════════════════════════════════════
-     SHADOW-DOM DOWNLOAD BUTTON UI (Step 3)
+     SHADOW-DOM DOWNLOAD BUTTON UI
      Consistent with AnyDown palette: #0A0A0A surface, #E8B800 gold accent.
   ══════════════════════════════════════════════════════ */
   const SHADOW_CSS = `
@@ -206,12 +249,10 @@
       this.btn.type = "button";
       this.btn.className = "ad-btn";
       this.btn.title = "Download video with AnyDown";
-      this.btn.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v13m-5-4l5 5 5-5M4 20h16"/>
-        </svg>
-        <span>AnyDown</span>
-      `;
+      this.btn.appendChild(createDownloadSvg());
+      const btnLabel = document.createElement("span");
+      btnLabel.textContent = "AnyDown";
+      this.btn.appendChild(btnLabel);
 
       this.menu = document.createElement("div");
       this.menu.className = "ad-menu";
@@ -279,7 +320,6 @@
       const data = await this.getOptionsFn();
       const options = data && data.options ? data.options : [];
 
-      // If only 1 format is available on a generic video, download immediately
       if (options.length === 1 && !data.forceMenu) {
         this.startDownload(options[0]);
         return;
@@ -290,7 +330,7 @@
     }
 
     renderMenu(data) {
-      this.menu.innerHTML = "";
+      this.menu.replaceChildren();
       const header = document.createElement("div");
       header.className = "ad-menu-header";
       header.textContent = (data && data.title) ? data.title : "Download Options";
@@ -362,8 +402,12 @@
     }
 
     startDownload(opt) {
+      if (!isExtensionAlive()) {
+        this.showToast("Extension reloaded — please refresh the page.");
+        return;
+      }
       this.showToast(`Starting download: ${opt.label}...`);
-      chrome.runtime.sendMessage(
+      safeSendMessage(
         {
           type: "TRIGGER_DOWNLOAD",
           url: opt.url,
@@ -371,7 +415,7 @@
           ext: opt.ext
         },
         (res) => {
-          if (chrome.runtime.lastError || !res || !res.ok) {
+          if (!res || !res.ok) {
             this.showToast("Download failed — try again.");
           } else {
             this.showToast(`Downloading ${res.filename}`);
@@ -389,11 +433,12 @@
   }
 
   /* ══════════════════════════════════════════════════════
-     MODE A: YOUTUBE WATCH / SHORTS PAGES (Step 1 + Step 3)
+     MODE A: YOUTUBE WATCH / SHORTS PAGES
   ══════════════════════════════════════════════════════ */
   if (IS_YOUTUBE) {
     let latestYtData = null;
     let ytOverlay = null;
+    let bridgeResponded = false;
 
     function buildYouTubeOptions(data) {
       if (!data || !data.ready) {
@@ -405,8 +450,7 @@
         };
       }
 
-      if (data.playabilityStatus && data.playabilityStatus !== "OK" &&
-          !(data.muxedFormats?.length) && !(data.adaptiveFormats?.length)) {
+      if (data.playabilityStatus && data.playabilityStatus !== "OK" && !(data.muxedFormats?.length)) {
         return {
           title: data.title || "YouTube Video",
           forceMenu: true,
@@ -418,7 +462,8 @@
       const safeTitle = data.title || "youtube-video";
       const options = [];
 
-      // 1. Muxed (Video + Audio combined — ready to play with sound)
+      // Only list progressive muxed (Video + Audio) MP4 formats that reliably
+      // download via chrome.downloads without GVS 403 SERVER_FORBIDDEN errors.
       const muxed = (data.muxedFormats || []).filter(f => f.url);
       muxed.sort((a, b) => (b.height || 0) - (a.height || 0));
       for (const f of muxed) {
@@ -433,55 +478,19 @@
         });
       }
 
-      // 2. Best Audio-only streams (M4A / WebM)
-      const audios = (data.adaptiveFormats || []).filter(f => f.kind === "audio" && f.url);
-      audios.sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
-      const bestM4a = audios.find(a => a.ext === "m4a");
-      const bestWebm = audios.find(a => a.ext === "webm");
-      for (const a of [bestM4a, bestWebm].filter(Boolean)) {
-        options.push({
-          group: "Audio Only",
-          label: `Audio ${a.qualityLabel || ""}`.trim(),
-          ext: a.ext,
-          size: a.contentLength,
-          url: a.url,
-          filename: `${safeTitle} (audio).${a.ext}`
-        });
-      }
-
-      // 3. Higher-res Adaptive Video-only (clearly labeled so user knows there is no audio track)
-      const videos = (data.adaptiveFormats || []).filter(f => f.kind === "video" && f.url && (f.height || 0) >= 480);
-      const byHeight = new Map();
-      for (const v of videos) {
-        const cur = byHeight.get(v.height);
-        // Prefer MP4 over WebM for compatibility
-        if (!cur || (cur.ext !== "mp4" && v.ext === "mp4")) {
-          byHeight.set(v.height, v);
-        }
-      }
-      const sortedHeights = Array.from(byHeight.keys()).sort((a, b) => b - a);
-      for (const h of sortedHeights) {
-        const v = byHeight.get(h);
-        options.push({
-          group: "High-Res Video Only (No Audio)",
-          label: v.qualityLabel || `${h}p`,
-          ext: v.ext,
-          note: "video only",
-          size: v.contentLength,
-          url: v.url,
-          filename: `${safeTitle} (${v.qualityLabel || h + "p"} video-only).${v.ext}`
-        });
-      }
-
       return {
         title: safeTitle,
         forceMenu: true,
         options,
-        emptyMessage: "No directly downloadable formats available for this video."
+        emptyMessage: "No directly downloadable format available for this video."
       };
     }
 
     function ensureYouTubeOverlay() {
+      if (!isExtensionAlive()) {
+        clearInterval(ytTimer);
+        return;
+      }
       const isVideoPage = window.location.pathname === "/watch" || window.location.pathname.startsWith("/shorts/");
       if (!isVideoPage) {
         if (ytOverlay) {
@@ -502,22 +511,28 @@
       }
     }
 
-    function injectYtBridge() {
-      if (document.getElementById("anydown-yt-bridge-script")) {
-        window.postMessage({ source: "anydown-yt-content", type: "REQUEST_YT_DATA" }, "*");
-        return;
-      }
-      const script = document.createElement("script");
-      script.id = "anydown-yt-bridge-script";
-      script.src = chrome.runtime.getURL("youtube-page-bridge.js");
-      script.onload = () => script.remove();
-      (document.head || document.documentElement).appendChild(script);
+    function requestYtData() {
+      window.postMessage({ source: "anydown-yt-content", type: "REQUEST_YT_DATA" }, "*");
+    }
+
+    // Firefox fallback: if MAIN-world bridge wasn't auto-injected by manifest, inject script safely
+    function ensureFirefoxBridge() {
+      if (bridgeResponded || !isExtensionAlive()) return;
+      if (document.getElementById("anydown-yt-bridge-script")) return;
+      try {
+        const script = document.createElement("script");
+        script.id = "anydown-yt-bridge-script";
+        script.src = chrome.runtime.getURL("youtube-page-bridge.js");
+        script.onload = () => script.remove();
+        (document.head || document.documentElement).appendChild(script);
+      } catch (_) {}
     }
 
     window.addEventListener("message", (event) => {
       if (event.source !== window) return;
       if (!event.data || event.data.source !== "anydown-yt-bridge") return;
       if (event.data.type === "YT_DATA") {
+        bridgeResponded = true;
         latestYtData = event.data.payload;
         try {
           document.documentElement.dataset.anydownYtReady = String(Boolean(latestYtData && latestYtData.ready));
@@ -529,17 +544,20 @@
     window.addEventListener("yt-navigate-finish", () => {
       setTimeout(() => {
         ensureYouTubeOverlay();
-        window.postMessage({ source: "anydown-yt-content", type: "REQUEST_YT_DATA" }, "*");
+        requestYtData();
       }, 450);
     });
 
-    injectYtBridge();
-    setInterval(ensureYouTubeOverlay, 1200);
+    requestYtData();
+    setTimeout(() => {
+      if (!bridgeResponded) ensureFirefoxBridge();
+    }, 800);
+    const ytTimer = setInterval(ensureYouTubeOverlay, 1200);
     return;
   }
 
   /* ══════════════════════════════════════════════════════
-     MODE B: GENERIC VIDEO DETECTION ON OTHER SITES (Step 2 + Step 3)
+     MODE B: GENERIC VIDEO DETECTION ON OTHER SITES
   ══════════════════════════════════════════════════════ */
   const trackedVideos = new Map(); // <video> -> DownloadOverlay
 
@@ -563,17 +581,10 @@
 
   function queryBackgroundMedia() {
     return new Promise((resolve) => {
-      try {
-        chrome.runtime.sendMessage({ type: "GET_DETECTED_MEDIA" }, (res) => {
-          if (chrome.runtime.lastError || !res || !res.ok) {
-            resolve([]);
-          } else {
-            resolve(res.items || []);
-          }
-        });
-      } catch (_) {
-        resolve([]);
-      }
+      safeSendMessage({ type: "GET_DETECTED_MEDIA" }, (res) => {
+        if (!res || !res.ok) resolve([]);
+        else resolve(res.items || []);
+      });
     });
   }
 
@@ -619,10 +630,15 @@
   }
 
   async function scanPageVideos() {
+    if (!isExtensionAlive()) {
+      clearInterval(genericTimer);
+      observer.disconnect();
+      return;
+    }
+
     const videos = Array.from(document.querySelectorAll("video"));
     const netSources = videos.length ? await queryBackgroundMedia() : [];
 
-    // Clean up removed videos
     for (const [el, overlay] of trackedVideos.entries()) {
       if (!document.contains(el)) {
         overlay.destroy();
@@ -655,5 +671,5 @@
   }
 
   scanPageVideos();
-  setInterval(scanPageVideos, 1500);
+  const genericTimer = setInterval(scanPageVideos, 1500);
 })();

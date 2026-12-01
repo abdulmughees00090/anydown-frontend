@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AnyDown Video Downloader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Download videos directly from YouTube and web pages using your own browser.",
   "icons": {
     "48": "icons/icon48.png",
@@ -30,6 +30,15 @@
   },
   "content_scripts": [
     {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": ["youtube-page-bridge.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
       "matches": ["<all_urls>"],
       "js": ["content.js"],
       "run_at": "document_idle"
@@ -42,15 +51,6 @@
       ],
       "js": ["site-bridge.js"],
       "run_at": "document_start"
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": ["youtube-page-bridge.js"],
-      "matches": [
-        "https://www.youtube.com/*",
-        "https://m.youtube.com/*"
-      ]
     }
   ],
   "externally_connectable": {

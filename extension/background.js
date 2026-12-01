@@ -23,14 +23,18 @@ const DIRECT_VIDEO_EXT_RE = /\.(mp4|webm|m4v|mov|ogv)(?:$|[?#])/i;
 const IGNORED_MEDIA_HOST_RE = /(^|\.)googlevideo\.com$/i;
 
 function sanitizeFilename(name, fallbackExt = "mp4") {
-  const cleaned = String(name || "video")
+  const safeExt = String(fallbackExt || "mp4").replace(/[^a-z0-9]/gi, "").toLowerCase() || "mp4";
+  // Strip any existing extension first so slicing never chops off the extension
+  const raw = String(name || "video").replace(/\.[a-z0-9]{2,5}$/i, "");
+  const cleaned = raw
     .replace(/[<>:"/\\|?*\x00-\x1F]/g, " ")
+    .replace(/[\u{1F000}-\u{1FFFF}]/gu, "")
     .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 120);
+    .replace(/^[.\s]+|[.\s]+$/g, "")
+    .slice(0, 100)
+    .replace(/[.\s]+$/g, "");
   const base = cleaned || "video";
-  if (/\.[a-z0-9]{2,5}$/i.test(base)) return base;
-  return `${base}.${fallbackExt}`;
+  return `${base}.${safeExt}`;
 }
 
 function guessExtFromMimeOrUrl(mime, url) {
@@ -190,6 +194,7 @@ async function fetchYouTubeInfoFromBrowser(videoUrl) {
     try {
       const res = await fetch("https://www.youtube.com/youtubei/v1/player?prettyPrint=false", {
         method: "POST",
+        credentials: "omit",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           videoId,
@@ -204,12 +209,11 @@ async function fetchYouTubeInfoFromBrowser(videoUrl) {
       lastStatus = status;
       lastReason = pr.playabilityStatus?.reason || "";
 
+      // Only expose progressive muxed formats (e.g. itag 18 MP4) which reliably
+      // download via chrome.downloads without GVS 403 SERVER_FORBIDDEN errors.
       const muxed = (pr.streamingData?.formats || []).filter(f => f.url).map(f => simplifyYtFormat(f, "muxed"));
-      const adaptive = (pr.streamingData?.adaptiveFormats || [])
-        .filter(f => f.url)
-        .map(f => simplifyYtFormat(f, (f.mimeType || "").startsWith("audio/") ? "audio" : "video"));
 
-      if (muxed.length > 0 || adaptive.length > 0) {
+      if (muxed.length > 0) {
         const details = pr.videoDetails || {};
         const thumbs = details.thumbnail?.thumbnails || [];
         return {
@@ -223,7 +227,7 @@ async function fetchYouTubeInfoFromBrowser(videoUrl) {
           thumbnail: thumbs.length ? thumbs[thumbs.length - 1].url : `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
           playabilityStatus: status,
           muxedFormats: muxed,
-          adaptiveFormats: adaptive
+          adaptiveFormats: []
         };
       }
     } catch (_) {

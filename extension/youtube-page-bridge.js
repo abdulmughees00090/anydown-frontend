@@ -123,6 +123,7 @@
       try {
         const r = await fetch("/youtubei/v1/player?prettyPrint=false", {
           method: "POST",
+          credentials: "omit",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             videoId,
@@ -133,9 +134,9 @@
         });
         if (!r.ok) continue;
         const data = await r.json();
-        const { muxed, adaptive } = extractDirectFormats(data);
-        if (muxed.length > 0 || adaptive.length > 0) {
-          return { source: `innertube:${c.name}`, data, muxed, adaptive };
+        const { muxed } = extractDirectFormats(data);
+        if (muxed.length > 0) {
+          return { source: `innertube:${c.name}`, data, muxed, adaptive: [] };
         }
       } catch (_) {}
     }
