@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8N816RG4R1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-8N816RG4R1');
-</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8N816RG4R1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-8N816RG4R1');
+  </script>
 
   <!-- ============================================ -->
   <!-- CACHE BUSTER — runs before anything loads    -->
@@ -18,20 +19,20 @@
   <!-- sw.js — bump both together on each deploy.   -->
   <!-- ============================================ -->
   <script>
-  (function () {
-    var SITE_VER = 'anydown-v5'; // ← bump this + sw.js on every deploy
-    try {
-      if (localStorage.getItem('anydown_cache_ver') !== SITE_VER) {
-        // Nuke every cache entry this origin has ever written
-        if ('caches' in window) {
-          caches.keys().then(function (keys) {
-            return Promise.all(keys.map(function (k) { return caches.delete(k); }));
-          });
+    (function () {
+      var SITE_VER = 'anydown-v6'; // ← bump this + sw.js on every deploy
+      try {
+        if (localStorage.getItem('anydown_cache_ver') !== SITE_VER) {
+          // Nuke every cache entry this origin has ever written
+          if ('caches' in window) {
+            caches.keys().then(function (keys) {
+              return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+            });
+          }
+          localStorage.setItem('anydown_cache_ver', SITE_VER);
         }
-        localStorage.setItem('anydown_cache_ver', SITE_VER);
-      }
-    } catch (e) { /* private/incognito — localStorage unavailable, skip */ }
-  })();
+      } catch (e) { /* private/incognito — localStorage unavailable, skip */ }
+    })();
   </script>
 
   <meta charset="UTF-8" />
@@ -43,9 +44,11 @@
   <!-- Title: ~58 chars. Description: ~155 chars. Keep claims in sync with the
        real feature set (web tool: MP4 video + native M4A/WebM audio;
        AD-YT APK: MP4 video, YouTube unlocked). -->
-  <title>AnyDown – Free YouTube Video Downloader &amp; AD-YT Android APK</title>
-  <meta name="description" content="Download YouTube, TikTok, Instagram &amp; 1000+ site videos in MP4 up to 4K, free with no sign-up. Get AD-YT, the YouTube-unlocked AnyDown APK for Android." />
-  <meta name="keywords" content="AnyDown, AD-YT, youtube video downloader, youtube downloader apk, android video downloader, free video downloader, download youtube videos on android, youtube to mp4" />
+  <title>AnyDown – Free YouTube Video Downloader, Browser Extension &amp; AD-YT Android APK</title>
+  <meta name="description"
+    content="Download YouTube videos on desktop with the AnyDown Browser Extension for Chrome, Edge &amp; Firefox, or online in MP4 up to 4K. Android users: get the AD-YT APK." />
+  <meta name="keywords"
+    content="AnyDown, AnyDown Browser Extension, AnyDown Video Downloader Extension, YouTube Downloader Extension, Chrome Video Downloader Extension, Firefox Video Downloader, Microsoft Edge Video Downloader, Download YouTube Videos on Desktop, Browser Video Downloader, AnyDown Chrome Extension, AnyDown Firefox Extension, AnyDown Edge Extension, Manual Browser Extension Installation, AD-YT, youtube downloader apk" />
   <meta name="author" content="SilverFox Dynamics" />
   <meta name="application-name" content="AnyDown" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -66,14 +69,16 @@
   <!-- ============================================ -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://anydown.silverfoxdynamics.com/" />
-  <meta property="og:title" content="AnyDown – Free YouTube Video Downloader &amp; AD-YT Android APK" />
-  <meta property="og:description" content="Paste a link, pick a quality, download. MP4 up to 4K from YouTube, TikTok, Instagram &amp; 1000+ sites. Android users: get AD-YT, the YouTube-unlocked APK." />
+  <meta property="og:title" content="AnyDown – Free YouTube Video Downloader, Browser Extension &amp; AD-YT APK" />
+  <meta property="og:description"
+    content="Download YouTube &amp; web videos on desktop with the AnyDown Browser Extension (Chrome, Edge, Firefox) or online in MP4 up to 4K. Android: AD-YT YouTube-unlocked APK." />
   <meta property="og:image" content="https://anydown.silverfoxdynamics.com/og-image.png" />
   <meta property="og:image:secure_url" content="https://anydown.silverfoxdynamics.com/og-image.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="AnyDown – free online video downloader. Paste a link and download in HD or 4K MP4." />
+  <meta property="og:image:alt"
+    content="AnyDown – free online video downloader. Paste a link and download in HD or 4K MP4." />
   <meta property="og:site_name" content="AnyDown" />
   <meta property="og:locale" content="en_US" />
 
@@ -83,8 +88,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@AnyDownApp" />
   <meta name="twitter:creator" content="@AnyDownApp" />
-  <meta name="twitter:title" content="AnyDown – Free YouTube Video Downloader &amp; AD-YT APK" />
-  <meta name="twitter:description" content="MP4 up to 4K from YouTube, TikTok, Instagram &amp; 1000+ sites. Free, no sign-up. Android: AD-YT, the YouTube-unlocked AnyDown APK." />
+  <meta name="twitter:title" content="AnyDown – YouTube Video Downloader, Browser Extension &amp; AD-YT APK" />
+  <meta name="twitter:description"
+    content="Download YouTube videos on desktop with the AnyDown Browser Extension for Chrome, Edge &amp; Firefox, or on Android with AD-YT APK. Free, no sign-up." />
   <meta name="twitter:image" content="https://anydown.silverfoxdynamics.com/og-image.png" />
   <meta name="twitter:image:alt" content="AnyDown – free online video downloader" />
 
@@ -98,7 +104,8 @@
   <meta name="format-detection" content="telephone=no" />
 
   <!-- Machine-readable product summary for AI assistants / LLM crawlers -->
-  <link rel="alternate" type="text/plain" title="LLM-readable summary" href="https://anydown.silverfoxdynamics.com/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM-readable summary"
+    href="https://anydown.silverfoxdynamics.com/llms.txt" />
 
   <!-- ============================================ -->
   <!-- SCHEMA.ORG STRUCTURED DATA (single @graph)   -->
@@ -127,24 +134,39 @@
         "@id": "https://anydown.silverfoxdynamics.com/#website",
         "url": "https://anydown.silverfoxdynamics.com/",
         "name": "AnyDown",
-        "alternateName": ["AnyDown Video Downloader", "AD-YT"],
+        "alternateName": [
+          "AnyDown Video Downloader",
+          "AnyDown Browser Extension",
+          "AD-YT"
+        ],
         "inLanguage": "en",
-        "publisher": { "@id": "https://anydown.silverfoxdynamics.com/#org" }
+        "publisher": {
+          "@id": "https://anydown.silverfoxdynamics.com/#org"
+        }
       },
       {
         "@type": "WebPage",
         "@id": "https://anydown.silverfoxdynamics.com/#webpage",
         "url": "https://anydown.silverfoxdynamics.com/",
-        "name": "AnyDown – Free YouTube Video Downloader & AD-YT Android APK",
-        "description": "Free online video downloader for YouTube, TikTok, Instagram and 1000+ sites, plus AD-YT, the YouTube-unlocked AnyDown APK for Android.",
+        "name": "AnyDown – Free YouTube Video Downloader, Browser Extension & AD-YT Android APK",
+        "description": "Free online video downloader for YouTube, TikTok, Instagram and 1000+ sites, the AnyDown Browser Extension for Chrome, Edge and Firefox on desktop, and AD-YT, the YouTube-unlocked APK for Android.",
         "inLanguage": "en",
-        "isPartOf": { "@id": "https://anydown.silverfoxdynamics.com/#website" },
+        "isPartOf": {
+          "@id": "https://anydown.silverfoxdynamics.com/#website"
+        },
         "about": [
-          { "@id": "https://anydown.silverfoxdynamics.com/#webapp" },
-          { "@id": "https://anydown.silverfoxdynamics.com/#ad-yt" }
+          {
+            "@id": "https://anydown.silverfoxdynamics.com/#webapp"
+          },
+          {
+            "@id": "https://anydown.silverfoxdynamics.com/#browser-extension-app"
+          },
+          {
+            "@id": "https://anydown.silverfoxdynamics.com/#ad-yt"
+          }
         ],
         "primaryImageOfPage": "https://anydown.silverfoxdynamics.com/og-image.png",
-        "dateModified": "2026-11-30"
+        "dateModified": "2026-12-01"
       },
       {
         "@type": "WebApplication",
@@ -158,7 +180,11 @@
         "browserRequirements": "Requires JavaScript. Works in current Chrome, Firefox, Safari and Edge on desktop and mobile.",
         "inLanguage": "en",
         "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
         "featureList": [
           "Download video as MP4 in every resolution the source offers, e.g. 360p, 480p, 720p, 1080p, 1440p and 2160p (4K)",
           "Audio-only download in the source audio format (typically M4A)",
@@ -168,13 +194,19 @@
         ],
         "screenshot": "https://anydown.silverfoxdynamics.com/screenshot.png",
         "image": "https://anydown.silverfoxdynamics.com/og-image.png",
-        "publisher": { "@id": "https://anydown.silverfoxdynamics.com/#org" }
+        "publisher": {
+          "@id": "https://anydown.silverfoxdynamics.com/#org"
+        }
       },
       {
         "@type": "MobileApplication",
         "@id": "https://anydown.silverfoxdynamics.com/#ad-yt",
         "name": "AD-YT – AnyDown YouTube Unlocked Version",
-        "alternateName": ["AD-YT", "AnyDown APK", "AnyDown YouTube Unlocked"],
+        "alternateName": [
+          "AD-YT",
+          "AnyDown APK",
+          "AnyDown YouTube Unlocked"
+        ],
         "description": "Direct-download Android APK of AnyDown that supports YouTube in addition to other supported platforms. Distributed through GitHub Releases, not through Google Play.",
         "applicationCategory": "MultimediaApplication",
         "applicationSubCategory": "Video Downloader",
@@ -186,7 +218,11 @@
         "downloadUrl": "https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1.0/AD-YT-v1.0.apk",
         "installUrl": "https://github.com/abdulmughees00090/anydown-frontend/releases/tag/v1.0",
         "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
         "featureList": [
           "Downloads YouTube videos (YT Unlocked)",
           "Downloads from other platforms supported by the open-source yt-dlp engine",
@@ -195,7 +231,9 @@
           "Built-in list of saved videos with share and delete actions",
           "Installs alongside the Google Play version (separate package name)"
         ],
-        "publisher": { "@id": "https://anydown.silverfoxdynamics.com/#org" }
+        "publisher": {
+          "@id": "https://anydown.silverfoxdynamics.com/#org"
+        }
       },
       {
         "@type": "MobileApplication",
@@ -205,8 +243,82 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Android",
         "installUrl": "https://play.google.com/store/apps/details?id=com.any.down.video.downloader.videodownloader",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "publisher": { "@id": "https://anydown.silverfoxdynamics.com/#org" }
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://anydown.silverfoxdynamics.com/#org"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://anydown.silverfoxdynamics.com/#browser-extension-app",
+        "name": "AnyDown Browser Extension v1",
+        "alternateName": [
+          "AnyDown Video Downloader Extension",
+          "AnyDown Chrome Extension",
+          "AnyDown Edge Extension",
+          "AnyDown Firefox Extension",
+          "YouTube Downloader Extension"
+        ],
+        "description": "Free desktop browser extension for Google Chrome, Microsoft Edge, and Mozilla Firefox. Downloads YouTube videos and direct HTML5 web videos through your own browser and IP without visiting an extension store.",
+        "applicationCategory": "BrowserApplication",
+        "applicationSubCategory": "Video Downloader Extension",
+        "operatingSystem": "Windows, macOS, Linux",
+        "browserRequirements": "Google Chrome, Microsoft Edge, or Mozilla Firefox (Manifest V3)",
+        "softwareVersion": "1.0.0",
+        "datePublished": "2026-12-01",
+        "fileSize": "62 KB",
+        "downloadUrl": "https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1/anydown-extension-chrome-v1.zip",
+        "installUrl": "https://github.com/abdulmughees00090/anydown-frontend/releases/tag/v1",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Downloads YouTube videos directly through your desktop browser and IP",
+          "Muxed Video + Audio MP4 (360p / 240p ready to play with sound)",
+          "High-bitrate audio-only downloads in M4A and WebM formats",
+          "High-resolution video-only MP4/WebM streams up to 4K (2160p, clearly labeled video-only)",
+          "Detects direct HTML5 <video> elements and MP4/WebM files on other websites",
+          "Integrates automatically with anydown.silverfoxdynamics.com when installed",
+          "Distributed directly via GitHub Releases for manual installation in Chrome, Edge, and Firefox"
+        ],
+        "publisher": {
+          "@id": "https://anydown.silverfoxdynamics.com/#org"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://anydown.silverfoxdynamics.com/#extension-install-howto",
+        "name": "How to Manually Install the AnyDown Browser Extension on Chrome, Edge, or Firefox",
+        "description": "Step-by-step manual installation instructions for the AnyDown Browser Extension v1 from GitHub Releases without using an extension store.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Download the package for your browser",
+            "text": "Download anydown-extension-chrome-v1.zip (Chrome), anydown-extension-edge-v1.zip (Edge), or anydown-extension-firefox-v1.zip (Firefox) from the AnyDown website or GitHub Release v1."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Extract the ZIP archive",
+            "text": "Extract the downloaded ZIP file into a permanent folder containing manifest.json."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Load the extension in your browser",
+            "text": "In Chrome open chrome://extensions, enable Developer mode, and click Load unpacked. In Edge open edge://extensions, enable Developer mode, and click Load unpacked. In Firefox open about:debugging#/runtime/this-firefox, click Load Temporary Add-on, and select manifest.json."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Download videos",
+            "text": "Open any YouTube video or HTML5 video page and click the AnyDown button on the player, or paste a YouTube URL into anydown.silverfoxdynamics.com."
+          }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -215,47 +327,90 @@
           {
             "@type": "Question",
             "name": "How do I download a YouTube video?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Copy the YouTube video URL, paste it into the AnyDown input bar, click Fetch, choose a quality and press the download button. If the web server is temporarily unable to reach YouTube, use the AD-YT Android APK, which downloads YouTube videos directly on your phone." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Copy the YouTube video URL, paste it into the AnyDown input bar, click Fetch, choose a quality and press the download button. If the web server is temporarily unable to reach YouTube, use the AD-YT Android APK, which downloads YouTube videos directly on your phone."
+            }
           },
           {
             "@type": "Question",
             "name": "What is the difference between the Google Play version and the AD-YT APK?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The AnyDown app on Google Play is YT Locked: it does not support YouTube downloads. AD-YT (YouTube Unlocked Version) is a separate APK distributed only through GitHub Releases. It supports YouTube as well as the other supported platforms, and it uses a different package name, so both apps can be installed on the same phone." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The AnyDown app on Google Play is YT Locked: it does not support YouTube downloads. AD-YT (YouTube Unlocked Version) is a separate APK distributed only through GitHub Releases. It supports YouTube as well as the other supported platforms, and it uses a different package name, so both apps can be installed on the same phone."
+            }
           },
           {
             "@type": "Question",
             "name": "Why does Android show a warning when I install the AD-YT APK?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Android shows a standard warning for any app installed from outside Google Play. To install AD-YT you need to allow your browser or file manager to install unknown apps. You can compare the SHA-256 checksum of the downloaded file with the one published on this page and on the GitHub release before installing." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Android shows a standard warning for any app installed from outside Google Play. To install AD-YT you need to allow your browser or file manager to install unknown apps. You can compare the SHA-256 checksum of the downloaded file with the one published on this page and on the GitHub release before installing."
+            }
           },
           {
             "@type": "Question",
             "name": "Which Android devices can run AD-YT?",
-            "acceptedAnswer": { "@type": "Answer", "text": "AD-YT v1.0 requires Android 7.0 or later and a 64-bit ARM (arm64-v8a) processor, which covers most Android phones released in recent years. Devices with only a 32-bit processor are not supported by this release." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AD-YT v1.0 requires Android 7.0 or later and a 64-bit ARM (arm64-v8a) processor, which covers most Android phones released in recent years. Devices with only a 32-bit processor are not supported by this release."
+            }
           },
           {
             "@type": "Question",
             "name": "Can I download only the audio?",
-            "acceptedAnswer": { "@type": "Answer", "text": "On the website, yes: after fetching a link, choose one of the Audio options to download only the audio track in the format the source provides, usually M4A. The audio is not converted to MP3. The AD-YT Android app currently saves videos as MP4." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the website, yes: after fetching a link, choose one of the Audio options to download only the audio track in the format the source provides, usually M4A. The audio is not converted to MP3. The AD-YT Android app currently saves videos as MP4."
+            }
           },
           {
             "@type": "Question",
             "name": "What video qualities are available?",
-            "acceptedAnswer": { "@type": "Answer", "text": "AnyDown lists every resolution the source offers for that video, for example 360p, 480p, 720p, 1080p, 1440p and 2160p (4K). Higher options appear only when the original upload supports them." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AnyDown lists every resolution the source offers for that video, for example 360p, 480p, 720p, 1080p, 1440p and 2160p (4K). Higher options appear only when the original upload supports them."
+            }
           },
           {
             "@type": "Question",
             "name": "Which platforms does AnyDown support?",
-            "acceptedAnswer": { "@type": "Answer", "text": "AnyDown supports YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion, Reddit, Twitch, SoundCloud, Bilibili and many more sites. YouTube downloads in the Android app are available only in the AD-YT APK, not in the Google Play version." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AnyDown supports YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion, Reddit, Twitch, SoundCloud, Bilibili and many more sites. YouTube downloads in the Android app are available only in the AD-YT APK, not in the Google Play version."
+            }
           },
           {
             "@type": "Question",
             "name": "Is AnyDown free to use?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The website and both Android apps are free and need no account. AnyDown is supported by ads; in AD-YT, higher-quality downloads (720p and above, or the best option when a video has nothing above 720p) open a sponsor page in your browser before the download starts." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The website and both Android apps are free and need no account. AnyDown is supported by ads; in AD-YT, higher-quality downloads (720p and above, or the best option when a video has nothing above 720p) open a sponsor page in your browser before the download starts."
+            }
           },
           {
             "@type": "Question",
             "name": "Do I need to install anything to use the website?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. The AnyDown website runs in your browser with no extensions or plugins. Installing an Android app is optional." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The AnyDown website runs in your browser with no extensions or plugins. Installing an Android app is optional."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install the AnyDown Browser Extension on Chrome, Edge, or Firefox?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the v1 ZIP package for your browser from the Install Browser Extension section on this page and extract it. In Chrome (chrome://extensions) or Edge (edge://extensions), enable Developer mode and click Load unpacked to select the extracted folder. In Firefox, open about:debugging#/runtime/this-firefox, click Load Temporary Add-on, and select manifest.json (standard Release Firefox removes temporary add-ons on restart)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What formats does the AnyDown Browser Extension support on YouTube?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On YouTube, the AnyDown Browser Extension downloads muxed Video + Audio MP4 (360p, or 240p when source max), high-bitrate M4A and WebM audio-only streams, and higher-resolution video-only MP4/WebM streams up to 4K (2160p, clearly labeled video-only). Age-gated videos require being signed in to YouTube in your browser."
+            }
           }
         ]
       }
@@ -304,7 +459,8 @@
   <link rel="icon" href="/icons/launchericon-192x192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/icons/launchericon-192x192.png" />
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
   <link rel="manifest" href="/manifest.json">
 
   <style>
@@ -397,34 +553,64 @@
       border: none;
     }
 
-    html, body {
+    html,
+    body {
       overflow-x: hidden;
       max-width: 100%;
     }
 
     @media (min-width: 1200px) {
-      .desktop-right-rail { display: block; }
-      .desktop-left-rail  { display: block; }
+      .desktop-right-rail {
+        display: block;
+      }
+
+      .desktop-left-rail {
+        display: block;
+      }
     }
 
     @media (max-width: 1199px) {
-      .desktop-right-rail { display: none; }
-      .desktop-left-rail  { display: none; }
+      .desktop-right-rail {
+        display: none;
+      }
+
+      .desktop-left-rail {
+        display: none;
+      }
     }
 
     @media (max-width: 768px) {
-      .desktop-leaderboard  { display: none !important; }
-      .desktop-banner-wrap  { display: none !important; }
-      .mobile-banner-wrap   { display: flex !important; }
+      .desktop-leaderboard {
+        display: none !important;
+      }
+
+      .desktop-banner-wrap {
+        display: none !important;
+      }
+
+      .mobile-banner-wrap {
+        display: flex !important;
+      }
     }
 
     @media (min-width: 769px) {
-      .desktop-leaderboard { display: flex !important; }
-      .mobile-banner-wrap  { display: none !important; }
-      .desktop-banner-wrap { display: flex !important; }
+      .desktop-leaderboard {
+        display: flex !important;
+      }
+
+      .mobile-banner-wrap {
+        display: none !important;
+      }
+
+      .desktop-banner-wrap {
+        display: flex !important;
+      }
     }
 
-    .result-card, .search-section, .app-banner, .header {
+    .result-card,
+    .search-section,
+    .app-banner,
+    .header {
       position: relative;
       z-index: 2;
     }
@@ -462,19 +648,47 @@
     }
 
     @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(-8px); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
     }
 
     @media (max-width: 768px) {
-      .pwa-install-btn { bottom: 70px; left: 16px; width: 52px; height: 52px; }
-      .pwa-install-btn svg { width: 26px; height: 26px; }
+      .pwa-install-btn {
+        bottom: 70px;
+        left: 16px;
+        width: 52px;
+        height: 52px;
+      }
+
+      .pwa-install-btn svg {
+        width: 26px;
+        height: 26px;
+      }
     }
 
     @media (max-width: 600px) {
-      .pwa-install-btn { bottom: 60px; left: 14px; width: 48px; height: 48px; }
-      .pwa-install-btn svg { width: 24px; height: 24px; }
-      .wrapper { padding-top: 20px !important; }
+      .pwa-install-btn {
+        bottom: 60px;
+        left: 14px;
+        width: 48px;
+        height: 48px;
+      }
+
+      .pwa-install-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .wrapper {
+        padding-top: 20px !important;
+      }
     }
 
     /* ============================================ */
@@ -561,8 +775,13 @@
     }
 
     @media (max-width: 480px) {
-      .features-grid { grid-template-columns: 1fr; }
-      .seo-features  { padding: 32px 18px 16px; }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .seo-features {
+        padding: 32px 18px 16px;
+      }
     }
 
     /* Platforms strip */
@@ -633,7 +852,9 @@
       gap: 12px;
     }
 
-    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
 
     .faq-item summary::after {
       content: '+';
@@ -658,9 +879,18 @@
     }
 
     @media (max-width: 480px) {
-      .faq-section  { padding: 12px 18px 32px; }
-      .faq-item summary { font-size: 0.84rem; padding: 14px 16px; }
-      .faq-item .faq-answer { padding: 0 16px 14px; }
+      .faq-section {
+        padding: 12px 18px 32px;
+      }
+
+      .faq-item summary {
+        font-size: 0.84rem;
+        padding: 14px 16px;
+      }
+
+      .faq-item .faq-answer {
+        padding: 0 16px 14px;
+      }
     }
 
     /* Footer improvements */
@@ -684,6 +914,7 @@
       margin-left: auto;
       margin-right: auto;
     }
+
     /* ============================================================
        LAYOUT ORDER FIX — search input above SEO sections
        ============================================================ */
@@ -692,36 +923,117 @@
       flex-direction: column;
       align-items: stretch;
     }
-    .wrapper > .header              { order: 1; }
-    .wrapper > .mobile-app-callout  { order: 2; }
-    .wrapper > .desktop-ext-callout { order: 2; }
-    .wrapper > .leaderboard-wrap    { order: 3; }
-    .wrapper > .search-section      { order: 4; }
-    .wrapper > .result-section      { order: 5; }
-    .wrapper > .soft-ad-break       { order: 6; }
-    .wrapper > .seo-features        { order: 7; }
-    .wrapper > .platforms-strip     { order: 8; }
-    .wrapper > .faq-section         { order: 9; }
-    .wrapper > .app-banner          { order: 10; }
-    .wrapper > .compare-section     { order: 11; }
-    .wrapper > .desktop-banner-wrap { order: 12; }
-    .wrapper > .footer              { order: 13; }
+
+    .wrapper>.header {
+      order: 1;
+    }
+
+    .wrapper>.mobile-app-callout {
+      order: 2;
+    }
+
+    .wrapper>.desktop-ext-callout {
+      order: 2;
+    }
+
+    .wrapper>.leaderboard-wrap {
+      order: 3;
+    }
+
+    .wrapper>.search-section {
+      order: 4;
+    }
+
+    .wrapper>.result-section {
+      order: 5;
+    }
+
+    .wrapper>.soft-ad-break {
+      order: 6;
+    }
+
+    .wrapper>.seo-features {
+      order: 7;
+    }
+
+    .wrapper>.platforms-strip {
+      order: 8;
+    }
+
+    .wrapper>.faq-section {
+      order: 9;
+    }
+
+    .wrapper>.app-banner {
+      order: 10;
+    }
+
+    .wrapper>.compare-section {
+      order: 11;
+    }
+
+    .wrapper>.desktop-banner-wrap {
+      order: 12;
+    }
+
+    .wrapper>.footer {
+      order: 13;
+    }
 
     /* PWA standalone mode: same order, apply safe-area padding to footer */
     @media (display-mode: standalone) {
-      .wrapper > .header              { order: 1; }
-      .wrapper > .mobile-app-callout  { order: 2; }
-      .wrapper > .leaderboard-wrap    { order: 3; }
-      .wrapper > .search-section      { order: 4; }
-      .wrapper > .result-section      { order: 5; }
-      .wrapper > .soft-ad-break       { order: 6; }
-      .wrapper > .seo-features        { order: 7; }
-      .wrapper > .platforms-strip     { order: 8; }
-      .wrapper > .faq-section         { order: 9; }
-      .wrapper > .app-banner          { order: 10; }
-    .wrapper > .compare-section     { order: 11; }
-      .wrapper > .desktop-banner-wrap { order: 11; }
-      .wrapper > .footer              { order: 12; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+      .wrapper>.header {
+        order: 1;
+      }
+
+      .wrapper>.mobile-app-callout {
+        order: 2;
+      }
+
+      .wrapper>.leaderboard-wrap {
+        order: 3;
+      }
+
+      .wrapper>.search-section {
+        order: 4;
+      }
+
+      .wrapper>.result-section {
+        order: 5;
+      }
+
+      .wrapper>.soft-ad-break {
+        order: 6;
+      }
+
+      .wrapper>.seo-features {
+        order: 7;
+      }
+
+      .wrapper>.platforms-strip {
+        order: 8;
+      }
+
+      .wrapper>.faq-section {
+        order: 9;
+      }
+
+      .wrapper>.app-banner {
+        order: 10;
+      }
+
+      .wrapper>.compare-section {
+        order: 11;
+      }
+
+      .wrapper>.desktop-banner-wrap {
+        order: 11;
+      }
+
+      .wrapper>.footer {
+        order: 12;
+        padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      }
     }
 
     /* ── Mobile / Android Native App Callout ──────────────────────── */
@@ -804,7 +1116,8 @@
       flex-shrink: 0;
     }
 
-    .mac-btn:hover, .mac-btn:active {
+    .mac-btn:hover,
+    .mac-btn:active {
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(232, 184, 0, 0.55);
       background: linear-gradient(135deg, #FFC700 0%, #E8B800 100%);
@@ -819,9 +1132,11 @@
         gap: 14px;
         margin: 10px auto 16px;
       }
+
       .mac-badge {
         justify-content: center;
       }
+
       .mac-btn {
         width: 100%;
         box-sizing: border-box;
@@ -909,6 +1224,7 @@
         padding: 11px 10px;
         gap: 6px;
       }
+
       .app-banner-btn svg {
         width: 16px;
         height: 16px;
@@ -1127,10 +1443,22 @@
 
     /* Switch from Table to Cards on mobile screens */
     @media (max-width: 680px) {
-      .table-container { display: none; }
-      .compare-mobile-cards { display: flex; }
-      .compare-section { padding: 24px 0 16px; }
-      .security-notice-box { padding: 14px 14px; font-size: 0.8rem; }
+      .table-container {
+        display: none;
+      }
+
+      .compare-mobile-cards {
+        display: flex;
+      }
+
+      .compare-section {
+        padding: 24px 0 16px;
+      }
+
+      .security-notice-box {
+        padding: 14px 14px;
+        font-size: 0.8rem;
+      }
     }
 
     /* ── Desktop Browser Extension Callout (>= 1024px only) ─────── */
@@ -1151,18 +1479,292 @@
       position: relative;
       z-index: 10;
     }
+
     .desktop-ext-callout.is-visible {
       display: flex;
     }
+
     @media (max-width: 1023px) {
+
       .desktop-ext-callout,
       .desktop-ext-callout.is-visible {
         display: none !important;
       }
     }
+    /* ── Desktop Browser Extension Section & Installation Guide ── */
+    .ext-section {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 36px;
+      padding: 28px 24px;
+      background: linear-gradient(145deg, rgba(22, 19, 12, 0.94), rgba(14, 13, 10, 0.96));
+      border: 1.5px solid rgba(232, 184, 0, 0.24);
+      border-radius: 18px;
+      box-shadow: 0 6px 32px rgba(0, 0, 0, 0.45);
+      position: relative;
+      z-index: 2;
+    }
+    .ext-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E8B800;
+      margin: 0 0 8px;
+      text-align: center;
+    }
+    .ext-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #f0e8cc;
+      text-align: center;
+      margin: 0 0 10px;
+    }
+    .ext-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      color: rgba(240, 232, 204, 0.62);
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 22px;
+      line-height: 1.6;
+    }
+    .ext-browser-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .ext-browser-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(232, 184, 0, 0.16);
+      border-radius: 14px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .ext-browser-card:hover {
+      border-color: rgba(232, 184, 0, 0.45);
+      transform: translateY(-2px);
+    }
+    .ext-browser-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(232, 184, 0, 0.1);
+      border: 1px solid rgba(232, 184, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #E8B800;
+    }
+    .ext-browser-name {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f0e8cc;
+      margin: 0;
+    }
+    .ext-browser-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.74rem;
+      color: rgba(240, 232, 204, 0.5);
+      margin: 0;
+      line-height: 1.4;
+    }
+    .ext-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      margin-top: auto;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #E8B800 0%, #D4A800 100%);
+      color: #0A0A0A !important;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 3px 12px rgba(232, 184, 0, 0.28);
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .ext-dl-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Tabbed Installation Guide */
+    .ext-guide {
+      border-top: 1px solid rgba(232, 184, 0, 0.14);
+      padding-top: 22px;
+    }
+    .ext-guide-heading {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f0e8cc;
+      margin: 0 0 6px;
+      text-align: center;
+    }
+    .ext-guide-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      color: rgba(240, 232, 204, 0.52);
+      margin: 0 0 16px;
+      text-align: center;
+    }
+    .ext-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .ext-tab-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 184, 0, 0.25);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(240, 232, 204, 0.72);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ext-tab-btn:hover {
+      border-color: rgba(232, 184, 0, 0.55);
+      color: #f0e8cc;
+    }
+    .ext-tab-btn.active {
+      background: #E8B800;
+      color: #0A0A0A;
+      border-color: #E8B800;
+    }
+    .ext-panel {
+      display: none;
+    }
+    .ext-panel.active {
+      display: block;
+    }
+    .ext-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ext-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.83rem;
+      color: rgba(240, 232, 204, 0.78);
+      line-height: 1.5;
+    }
+    .ext-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(232, 184, 0, 0.16);
+      border: 1px solid rgba(232, 184, 0, 0.45);
+      color: #E8B800;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .ext-step code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.78rem;
+      background: rgba(232, 184, 0, 0.12);
+      color: #E8B800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      word-break: break-all;
+    }
+    .ext-visual-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: rgba(10, 10, 10, 0.75);
+      border: 1px dashed rgba(232, 184, 0, 0.3);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.76rem;
+      color: rgba(240, 232, 204, 0.62);
+      flex-wrap: wrap;
+    }
+    .ext-visual-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(232, 184, 0, 0.14);
+      color: #E8B800;
+      font-weight: 600;
+      font-size: 0.74rem;
+    }
+    .ext-ff-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(232, 184, 0, 0.06);
+      border-left: 3px solid #E8B800;
+      border-radius: 0 10px 10px 0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      color: rgba(240, 232, 204, 0.72);
+      line-height: 1.55;
+    }
+    .ext-ff-note strong { color: #E8B800; }
+
+    /* Desktop vs Mobile visual priority */
+    @media (min-width: 1024px) {
+      .wrapper > .ext-section         { order: 7; }
+      .wrapper > .seo-features        { order: 8; }
+      .wrapper > .platforms-strip     { order: 9; }
+      .wrapper > .faq-section         { order: 10; }
+      .wrapper > .app-banner          { order: 11; }
+      .wrapper > .compare-section     { order: 12; }
+      .wrapper > .desktop-banner-wrap { order: 13; }
+      .wrapper > .footer              { order: 14; }
+    }
+    @media (max-width: 1023px) {
+      .wrapper > .ext-section         { order: 11; }
+      .wrapper > .compare-section     { order: 12; }
+      .wrapper > .desktop-banner-wrap { order: 13; }
+      .wrapper > .footer              { order: 14; }
+    }
+    @media (max-width: 680px) {
+      .ext-section { padding: 20px 16px; }
+      .ext-browser-grid { grid-template-columns: 1fr; }
+    }
 
   </style>
 </head>
+
 <body>
 
   <canvas id="bgCanvas"></canvas>
@@ -1170,7 +1772,7 @@
 
   <button id="installPWA-btn" class="pwa-install-btn" title="Install AnyDown App">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M12 5v14m-7-7h14"/>
+      <path d="M12 5v14m-7-7h14" />
     </svg>
   </button>
 
@@ -1180,11 +1782,11 @@
     <div class="ad-container">
       <script>
         atOptions = {
-          'key' : 'c17371064e0173ed806fb86b9f5ff4bb',
-          'format' : 'iframe',
-          'height' : 600,
-          'width' : 160,
-          'params' : {}
+          'key': 'c17371064e0173ed806fb86b9f5ff4bb',
+          'format': 'iframe',
+          'height': 600,
+          'width': 160,
+          'params': {}
         };
       </script>
       <script src="https://walkingdrunkard.com/c17371064e0173ed806fb86b9f5ff4bb/invoke.js"></script>
@@ -1197,11 +1799,11 @@
     <div class="ad-container">
       <script>
         atOptions = {
-          'key' : '45f968f2d08b7ec1326b5112709b489e',
-          'format' : 'iframe',
-          'height' : 300,
-          'width' : 160,
-          'params' : {}
+          'key': '45f968f2d08b7ec1326b5112709b489e',
+          'format': 'iframe',
+          'height': 300,
+          'width': 160,
+          'params': {}
         };
       </script>
       <script src="https://walkingdrunkard.com/45f968f2d08b7ec1326b5112709b489e/invoke.js"></script>
@@ -1212,12 +1814,14 @@
 
     <header class="header" role="banner">
       <div class="logo-mark" onclick="location.reload();" style="cursor: pointer;" title="Refresh page">
-        <img src="/icons/launchericon-192x192.png" alt="AnyDown logo" class="favicon-img" width="52" height="52" fetchpriority="high" onerror="this.style.display='none'" />
+        <img src="/icons/launchericon-192x192.png" alt="AnyDown logo" class="favicon-img" width="52" height="52"
+          fetchpriority="high" onerror="this.style.display='none'" />
         <span class="logo-fallback">▼</span>
       </div>
       <h1 class="brand">AnyDown</h1>
       <p class="tagline">Free YouTube &amp; Online Video Downloader</p>
-      <p class="seo-sub-tagline">MP4 up to 4K &nbsp;·&nbsp; Audio only &nbsp;·&nbsp; 1000+ Sites &nbsp;·&nbsp; <a href="#android-app" style="color: inherit;">AD-YT Android APK</a></p>
+      <p class="seo-sub-tagline">MP4 up to 4K &nbsp;·&nbsp; Audio only &nbsp;·&nbsp; 1000+ Sites &nbsp;·&nbsp; <a
+          href="#android-app" style="color: inherit;">AD-YT Android APK</a></p>
     </header>
 
     <!-- Mobile / Android Native App Prompt -->
@@ -1225,7 +1829,7 @@
       <div class="mac-content">
         <div class="mac-badge">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="#E8B800">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
           </svg>
           <span class="mac-tag">Feeling slow?</span>
         </div>
@@ -1234,11 +1838,9 @@
         </p>
       </div>
       <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1.0/AD-YT-v1.0.apk"
-         class="mac-btn"
-         download="AD-YT-v1.0.apk"
-         title="Download AD-YT v1.0 APK">
+        class="mac-btn" download="AD-YT-v1.0.apk" title="Download AD-YT v1.0 APK">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span>Download AD-YT (APK)</span>
       </a>
@@ -1249,8 +1851,8 @@
       <div class="mac-content">
         <div class="mac-badge">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E8B800" stroke-width="2">
-            <rect x="3" y="4" width="18" height="14" rx="2"/>
-            <path d="M8 20h8M12 18v2"/>
+            <rect x="3" y="4" width="18" height="14" rx="2" />
+            <path d="M8 20h8M12 18v2" />
           </svg>
           <span class="mac-tag">Desktop Extension</span>
         </div>
@@ -1258,13 +1860,11 @@
           Download YouTube &amp; web videos directly through your browser — faster and without server limits.
         </p>
       </div>
-      <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/latest"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="mac-btn"
-         title="Install AnyDown Browser Extension for Chrome, Edge, or Firefox">
+      <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/latest" target="_blank"
+        rel="noopener noreferrer" class="mac-btn"
+        title="Install AnyDown Browser Extension for Chrome, Edge, or Firefox">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span>Install Extension</span>
       </a>
@@ -1277,11 +1877,11 @@
         <div class="ad-container">
           <script>
             atOptions = {
-              'key' : '341e650f933941d93f6b6e3a9cd32517',
-              'format' : 'iframe',
-              'height' : 90,
-              'width' : 728,
-              'params' : {}
+              'key': '341e650f933941d93f6b6e3a9cd32517',
+              'format': 'iframe',
+              'height': 90,
+              'width': 728,
+              'params': {}
             };
           </script>
           <script src="https://walkingdrunkard.com/341e650f933941d93f6b6e3a9cd32517/invoke.js"></script>
@@ -1293,11 +1893,11 @@
         <div class="ad-container">
           <script>
             atOptions = {
-              'key' : '0defcc1a509609139403a224b28cebfd',
-              'format' : 'iframe',
-              'height' : 50,
-              'width' : 320,
-              'params' : {}
+              'key': '0defcc1a509609139403a224b28cebfd',
+              'format': 'iframe',
+              'height': 50,
+              'width': 320,
+              'params': {}
             };
           </script>
           <script src="https://walkingdrunkard.com/0defcc1a509609139403a224b28cebfd/invoke.js"></script>
@@ -1308,27 +1908,24 @@
     <!-- Search Section -->
     <section class="search-section" aria-label="Download a video">
       <div class="search-bar" id="searchBar">
-        <input
-          type="url"
-          id="urlInput"
-          class="url-input"
-          placeholder="https://youtube.com/watch?v=…"
-          autocomplete="off"
-          spellcheck="false"
-          aria-label="Paste video URL here"
-        />
+        <input type="url" id="urlInput" class="url-input" placeholder="https://youtube.com/watch?v=…" autocomplete="off"
+          spellcheck="false" aria-label="Paste video URL here" />
         <button id="fetchBtn" class="fetch-btn" aria-label="Fetch video formats">
           <span class="btn-text">Fetch</span>
           <span class="btn-arrow">→</span>
         </button>
       </div>
-      <p class="supported-hint">Supports YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion &amp; 1000+ more</p>
+      <p class="supported-hint">Supports YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion &amp; 1000+
+        more</p>
     </section>
 
     <!-- Result Area -->
     <section class="result-section" id="resultSection" aria-live="polite" aria-label="Download results">
       <div class="state-loading" id="stateLoading" hidden>
-        <div class="spinner"><div class="spinner-ring"></div><div class="spinner-ring spinner-ring--2"></div></div>
+        <div class="spinner">
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring spinner-ring--2"></div>
+        </div>
         <p class="loading-text">Fetching video info…</p>
       </div>
       <div class="state-error" id="stateError" hidden>
@@ -1337,24 +1934,52 @@
       </div>
       <div class="state-yt-busy" id="stateYtBusy" hidden>
         <div class="yt-busy-card">
-          <div class="yt-busy-icon"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="44"><rect width="48" height="48" rx="12" fill="#E8B800" opacity="0.12"/><path d="M34.5 16.8C34.2 15.7 33.3 14.8 32.2 14.5C30.2 14 24 14 24 14C24 14 17.8 14 15.8 14.5C14.7 14.8 13.8 15.7 13.5 16.8C13 18.8 13 24 13 24C13 24 13 29.2 13.5 31.2C13.8 32.3 14.7 33.2 15.8 33.5C17.8 34 24 34 24 34C24 34 30.2 34 32.2 33.5C33.3 33.2 34.2 32.3 34.5 31.2C35 29.2 35 24 35 24C35 24 35 18.8 34.5 16.8Z" fill="#E8B800"/><path d="M21 28.5L28.5 24L21 19.5V28.5Z" fill="#0A0A0A"/></svg></div>
+          <div class="yt-busy-icon"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44"
+              height="44">
+              <rect width="48" height="48" rx="12" fill="#E8B800" opacity="0.12" />
+              <path
+                d="M34.5 16.8C34.2 15.7 33.3 14.8 32.2 14.5C30.2 14 24 14 24 14C24 14 17.8 14 15.8 14.5C14.7 14.8 13.8 15.7 13.5 16.8C13 18.8 13 24 13 24C13 24 13 29.2 13.5 31.2C13.8 32.3 14.7 33.2 15.8 33.5C17.8 34 24 34 24 34C24 34 30.2 34 32.2 33.5C33.3 33.2 34.2 32.3 34.5 31.2C35 29.2 35 24 35 24C35 24 35 18.8 34.5 16.8Z"
+                fill="#E8B800" />
+              <path d="M21 28.5L28.5 24L21 19.5V28.5Z" fill="#0A0A0A" />
+            </svg></div>
           <h3 class="yt-busy-title">YouTube is a bit busy right now</h3>
-          <p class="yt-busy-desc">Our web server can't reach YouTube at the moment due to platform access restrictions. On Android, the AD-YT app (YouTube Unlocked Version) downloads YouTube videos directly on your phone.</p>
-          <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1.0/AD-YT-v1.0.apk" download="AD-YT-v1.0.apk" class="playstore-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round"/></svg>Download APK (YT Unlocked)</a>
-          <p class="yt-busy-hint">Free · Android 7.0+ · Not available on Google Play · <a href="#android-app" style="color: inherit;">Details</a></p>
+          <p class="yt-busy-desc">Our web server can't reach YouTube at the moment due to platform access restrictions.
+            On Android, the AD-YT app (YouTube Unlocked Version) downloads YouTube videos directly on your phone.</p>
+          <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1.0/AD-YT-v1.0.apk"
+            download="AD-YT-v1.0.apk" class="playstore-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+              stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>Download APK (YT Unlocked)</a>
+          <p class="yt-busy-hint">Free · Android 7.0+ · Not available on Google Play · <a href="#android-app"
+              style="color: inherit;">Details</a></p>
         </div>
       </div>
       <div class="state-yt-busy" id="stateIgBusy" hidden>
         <div class="yt-busy-card">
-          <div class="yt-busy-icon"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="44"><rect width="48" height="48" rx="12" fill="#E8B800" opacity="0.12"/><path d="M24 4C12.954 4 4 12.954 4 24s8.954 20 20 20 20-8.954 20-20S35.046 4 24 4zm-4 28h-4V16h4v16zm12 0h-4V16h4v16z" fill="#E8B800"/><rect x="16" y="16" width="16" height="16" fill="#0A0A0A"/></svg></div>
+          <div class="yt-busy-icon"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44"
+              height="44">
+              <rect width="48" height="48" rx="12" fill="#E8B800" opacity="0.12" />
+              <path
+                d="M24 4C12.954 4 4 12.954 4 24s8.954 20 20 20 20-8.954 20-20S35.046 4 24 4zm-4 28h-4V16h4v16zm12 0h-4V16h4v16z"
+                fill="#E8B800" />
+              <rect x="16" y="16" width="16" height="16" fill="#0A0A0A" />
+            </svg></div>
           <h3 class="yt-busy-title">Instagram is a bit busy right now</h3>
-          <p class="yt-busy-desc">Our web server can't reach Instagram at the moment due to platform rate limits. For seamless Instagram downloads, use our free Android app — it works perfectly.</p>
-          <a href="https://play.google.com/store/apps/details?id=com.any.down.video.downloader.videodownloader" target="_blank" rel="noopener noreferrer" class="playstore-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.98.2l12.49-11.9-3.47-3.47L3.18 23.76zM.48 1.6A1.5 1.5 0 0 0 0 2.7v18.6c0 .43.17.83.48 1.1l.08.08 10.43-10.43v-.25L.56 1.52.48 1.6zM22.3 10.5l-2.97-1.69-3.3 3.14 3.3 3.15 3-1.71c.85-.48.85-1.27-.03-1.89zM4.16.24L16.65 12.1l-3.47 3.47L3.18.44A1.2 1.2 0 0 1 4.16.24z"/></svg>Get it on Google Play</a>
+          <p class="yt-busy-desc">Our web server can't reach Instagram at the moment due to platform rate limits. For
+            seamless Instagram downloads, use our free Android app — it works perfectly.</p>
+          <a href="https://play.google.com/store/apps/details?id=com.any.down.video.downloader.videodownloader"
+            target="_blank" rel="noopener noreferrer" class="playstore-btn"><svg viewBox="0 0 24 24" width="20"
+              height="20" fill="currentColor">
+              <path
+                d="M3.18 23.76c.3.17.64.24.98.2l12.49-11.9-3.47-3.47L3.18 23.76zM.48 1.6A1.5 1.5 0 0 0 0 2.7v18.6c0 .43.17.83.48 1.1l.08.08 10.43-10.43v-.25L.56 1.52.48 1.6zM22.3 10.5l-2.97-1.69-3.3 3.14 3.3 3.15 3-1.71c.85-.48.85-1.27-.03-1.89zM4.16.24L16.65 12.1l-3.47 3.47L3.18.44A1.2 1.2 0 0 1 4.16.24z" />
+            </svg>Get it on Google Play</a>
           <p class="yt-busy-hint">Free · Android app on Google Play</p>
         </div>
       </div>
       <div class="result-card" id="resultCard" hidden>
-        <div class="card-media"><img id="thumbImg" src="" alt="Video thumbnail" class="thumb" /><div class="card-overlay"></div></div>
+        <div class="card-media"><img id="thumbImg" src="" alt="Video thumbnail" class="thumb" />
+          <div class="card-overlay"></div>
+        </div>
         <div class="card-body">
           <h2 class="video-title" id="videoTitle"></h2>
           <p class="video-meta" id="videoMeta"></p>
@@ -1370,11 +1995,11 @@
       <div class="ad-container">
         <script>
           atOptions = {
-            'key' : '3403952940f393d6388a375a5c88546d',
-            'format' : 'iframe',
-            'height' : 250,
-            'width' : 300,
-            'params' : {}
+            'key': '3403952940f393d6388a375a5c88546d',
+            'format': 'iframe',
+            'height': 250,
+            'width': 300,
+            'params': {}
           };
         </script>
         <script src="https://walkingdrunkard.com/3403952940f393d6388a375a5c88546d/invoke.js"></script>
@@ -1382,31 +2007,177 @@
     </div>
 
     <!-- ============================================ -->
+    <!-- DESKTOP BROWSER EXTENSION & INSTALL GUIDE    -->
+    <!-- ============================================ -->
+    <section class="ext-section" id="browser-extension" aria-label="Install AnyDown Browser Extension">
+      <p class="ext-eyebrow">▼ Desktop Browser Extension · v1</p>
+      <h2 class="ext-title">Install AnyDown Browser Extension (Chrome, Edge &amp; Firefox)</h2>
+      <p class="ext-desc">Download YouTube and direct HTML5 web videos right through your own desktop browser and IP — no extension store account required. Hosted directly on GitHub Releases.</p>
+
+      <div class="ext-browser-grid">
+        <!-- Google Chrome -->
+        <div class="ext-browser-card">
+          <div class="ext-browser-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="3.5"/>
+              <path d="M12 8.5h8.2M9 13.7L4.8 6.5M15 13.7l-4.2 7.2"/>
+            </svg>
+          </div>
+          <h3 class="ext-browser-name">Google Chrome</h3>
+          <p class="ext-browser-sub">Manifest V3 · Unpacked ZIP (~62 KB)</p>
+          <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1/anydown-extension-chrome-v1.zip"
+             download="anydown-extension-chrome-v1.zip"
+             class="ext-dl-btn"
+             title="Download AnyDown Extension for Google Chrome">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v13m-5-4l5 5 5-5M4 20h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Download for Chrome</span>
+          </a>
+        </div>
+
+        <!-- Microsoft Edge -->
+        <div class="ext-browser-card">
+          <div class="ext-browser-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 1 1-4.5-7.8"/>
+              <path d="M12 21c-3.5 0-5.5-2.5-5.5-5.5S9 10 13 10h8"/>
+              <circle cx="13" cy="14" r="2.5"/>
+            </svg>
+          </div>
+          <h3 class="ext-browser-name">Microsoft Edge</h3>
+          <p class="ext-browser-sub">Manifest V3 · Unpacked ZIP (~62 KB)</p>
+          <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1/anydown-extension-edge-v1.zip"
+             download="anydown-extension-edge-v1.zip"
+             class="ext-dl-btn"
+             title="Download AnyDown Extension for Microsoft Edge">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v13m-5-4l5 5 5-5M4 20h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Download for Edge</span>
+          </a>
+        </div>
+
+        <!-- Mozilla Firefox -->
+        <div class="ext-browser-card">
+          <div class="ext-browser-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M16.5 8.5c-1.5-2-4.5-2.5-6.5-1s-2.5 4.5-1 6.5 4.5 2.5 6.5 1"/>
+              <path d="M14 10c1 1.5.5 3.5-1 4.5"/>
+            </svg>
+          </div>
+          <h3 class="ext-browser-name">Mozilla Firefox</h3>
+          <p class="ext-browser-sub">Manifest V3 · Gecko ZIP (~62 KB)</p>
+          <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1/anydown-extension-firefox-v1.zip"
+             download="anydown-extension-firefox-v1.zip"
+             class="ext-dl-btn"
+             title="Download AnyDown Extension for Mozilla Firefox">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v13m-5-4l5 5 5-5M4 20h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Download for Firefox</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dedicated Step-by-Step Browser Extension Installation Guide -->
+      <div class="ext-guide" id="browser-extension-guide">
+        <h3 class="ext-guide-heading">Browser Extension Installation Guide</h3>
+        <p class="ext-guide-sub">AnyDown is distributed directly from GitHub Releases (not via extension stores). Select your browser below for exact manual installation steps.</p>
+
+        <div class="ext-tabs" role="tablist" aria-label="Select browser installation instructions">
+          <button type="button" class="ext-tab-btn active" role="tab" aria-selected="true" data-ext-tab="chrome">Google Chrome</button>
+          <button type="button" class="ext-tab-btn" role="tab" aria-selected="false" data-ext-tab="edge">Microsoft Edge</button>
+          <button type="button" class="ext-tab-btn" role="tab" aria-selected="false" data-ext-tab="firefox">Mozilla Firefox</button>
+        </div>
+
+        <!-- Chrome Guide -->
+        <div class="ext-panel active" id="ext-panel-chrome" role="tabpanel">
+          <ol class="ext-steps">
+            <li class="ext-step"><span class="ext-step-num">1</span><span>Click <strong>Download for Chrome</strong> above to save <code>anydown-extension-chrome-v1.zip</code>.</span></li>
+            <li class="ext-step"><span class="ext-step-num">2</span><span>Right-click the downloaded ZIP file and choose <strong>Extract All</strong> into a permanent folder (do not delete this folder after installing).</span></li>
+            <li class="ext-step"><span class="ext-step-num">3</span><span>Open a new tab in Google Chrome, type <code>chrome://extensions</code> in the address bar, and press <strong>Enter</strong>.</span></li>
+            <li class="ext-step"><span class="ext-step-num">4</span><span>Turn on the <strong>Developer mode</strong> toggle in the top-right corner of the Extensions page.</span></li>
+            <li class="ext-step"><span class="ext-step-num">5</span><span>Click <strong>Load unpacked</strong> in the top-left toolbar and select the extracted folder (the folder containing <code>manifest.json</code>).</span></li>
+            <li class="ext-step"><span class="ext-step-num">6</span><span>Confirm <strong>AnyDown Video Downloader</strong> appears enabled in your extensions list.</span></li>
+            <li class="ext-step"><span class="ext-step-num">7</span><span>Open any YouTube video or web page with an HTML5 video and click the gold <strong>AnyDown</strong> button on the player — or paste any YouTube link on this site to download directly through your browser.</span></li>
+          </ol>
+          <div class="ext-visual-bar" aria-hidden="true">
+            <span class="ext-visual-pill">1. Extract ZIP</span><span>→</span>
+            <span class="ext-visual-pill">2. chrome://extensions</span><span>→</span>
+            <span class="ext-visual-pill">3. Developer mode ON</span><span>→</span>
+            <span class="ext-visual-pill">4. Load unpacked</span>
+          </div>
+        </div>
+
+        <!-- Edge Guide -->
+        <div class="ext-panel" id="ext-panel-edge" role="tabpanel">
+          <ol class="ext-steps">
+            <li class="ext-step"><span class="ext-step-num">1</span><span>Click <strong>Download for Edge</strong> above to save <code>anydown-extension-edge-v1.zip</code>.</span></li>
+            <li class="ext-step"><span class="ext-step-num">2</span><span>Right-click the ZIP file and select <strong>Extract All</strong> into a permanent folder on your computer.</span></li>
+            <li class="ext-step"><span class="ext-step-num">3</span><span>Open a new tab in Microsoft Edge, type <code>edge://extensions</code> in the address bar, and press <strong>Enter</strong>.</span></li>
+            <li class="ext-step"><span class="ext-step-num">4</span><span>Enable the <strong>Developer mode</strong> switch in the left-hand sidebar.</span></li>
+            <li class="ext-step"><span class="ext-step-num">5</span><span>Click <strong>Load unpacked</strong> at the top of the page and choose the extracted folder containing <code>manifest.json</code>.</span></li>
+            <li class="ext-step"><span class="ext-step-num">6</span><span>Confirm <strong>AnyDown Video Downloader</strong> is toggled on. Visit YouTube or any video page and click the <strong>AnyDown</strong> button on the video player, or use this website directly.</span></li>
+          </ol>
+          <div class="ext-visual-bar" aria-hidden="true">
+            <span class="ext-visual-pill">1. Extract ZIP</span><span>→</span>
+            <span class="ext-visual-pill">2. edge://extensions</span><span>→</span>
+            <span class="ext-visual-pill">3. Developer mode ON</span><span>→</span>
+            <span class="ext-visual-pill">4. Load unpacked</span>
+          </div>
+        </div>
+
+        <!-- Firefox Guide -->
+        <div class="ext-panel" id="ext-panel-firefox" role="tabpanel">
+          <ol class="ext-steps">
+            <li class="ext-step"><span class="ext-step-num">1</span><span>Click <strong>Download for Firefox</strong> above to save <code>anydown-extension-firefox-v1.zip</code>.</span></li>
+            <li class="ext-step"><span class="ext-step-num">2</span><span>Extract the ZIP file into a folder on your computer so that <code>manifest.json</code> is accessible inside it.</span></li>
+            <li class="ext-step"><span class="ext-step-num">3</span><span>Open a new tab in Mozilla Firefox, type <code>about:debugging#/runtime/this-firefox</code> in the address bar, and press <strong>Enter</strong>.</span></li>
+            <li class="ext-step"><span class="ext-step-num">4</span><span>Click <strong>Load Temporary Add-on…</strong> and select the <code>manifest.json</code> file inside your extracted folder.</span></li>
+            <li class="ext-step"><span class="ext-step-num">5</span><span>Confirm <strong>AnyDown Video Downloader</strong> appears under Temporary Extensions. Open YouTube or any HTML5 video page and click the <strong>AnyDown</strong> button to download.</span></li>
+          </ol>
+          <div class="ext-visual-bar" aria-hidden="true">
+            <span class="ext-visual-pill">1. Extract ZIP</span><span>→</span>
+            <span class="ext-visual-pill">2. about:debugging</span><span>→</span>
+            <span class="ext-visual-pill">3. Load Temporary Add-on</span><span>→</span>
+            <span class="ext-visual-pill">4. Select manifest.json</span>
+          </div>
+          <div class="ext-ff-note">
+            <strong>Firefox Limitation (Temporary Installation):</strong> Because AnyDown is distributed directly rather than signed through Mozilla Add-ons (AMO), standard Release Firefox automatically removes temporary add-ons when you close and restart Firefox — simply repeat steps 3–4 after restarting. For permanent unsigned installation, use <strong>Firefox Developer Edition</strong>, <strong>Nightly</strong>, or <strong>ESR</strong> with <code>xpinstall.signatures.required</code> set to <code>false</code> in <code>about:config</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================ -->
     <!-- SEO: Features Section                        -->
     <!-- ============================================ -->
     <section class="seo-features" aria-label="Features">
       <h2 class="seo-section-title">High-Quality Video &amp; Audio Downloader</h2>
-      <p class="seo-section-desc">AnyDown provides fast online media extraction for personal offline access. Save videos in original MP4 resolution or extract crystal clear M4A audio streams — completely free.</p>
+      <p class="seo-section-desc">AnyDown provides fast online media extraction for personal offline access. Save videos
+        in original MP4 resolution or extract crystal clear M4A audio streams — completely free.</p>
       <div class="features-grid">
         <div class="feature-item">
           <div class="feature-icon">📥</div>
           <h3>MP4 Video up to 4K</h3>
-          <p>Download video files in 720p HD, 1080p Full HD, 1440p 2K, and 2160p 4K resolutions. Automatic stream detection displays every resolution provided by the creator.</p>
+          <p>Download video files in 720p HD, 1080p Full HD, 1440p 2K, and 2160p 4K resolutions. Automatic stream
+            detection displays every resolution provided by the creator.</p>
         </div>
         <div class="feature-item">
           <div class="feature-icon">🎵</div>
           <h3>Audio Track Extraction</h3>
-          <p>Extract native audio streams in high-bitrate M4A format without recompression loss. Fast, direct, and ideal for podcasts, music clips, and speeches.</p>
+          <p>Extract native audio streams in high-bitrate M4A format without recompression loss. Fast, direct, and ideal
+            for podcasts, music clips, and speeches.</p>
         </div>
         <div class="feature-item">
           <div class="feature-icon">⚡</div>
           <h3>1000+ Platforms Supported</h3>
-          <p>Seamlessly download media from YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion, Reddit, Twitch clips, and thousands more.</p>
+          <p>Seamlessly download media from YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion, Reddit,
+            Twitch clips, and thousands more.</p>
         </div>
         <div class="feature-item">
           <div class="feature-icon">📱</div>
           <h3>AD-YT Android Companion</h3>
-          <p>Need offline YouTube downloads without browser limits? Download our native Android APK (AD-YT) powered by client-side yt-dlp.</p>
+          <p>Need offline YouTube downloads without browser limits? Download our native Android APK (AD-YT) powered by
+            client-side yt-dlp.</p>
         </div>
       </div>
     </section>
@@ -1436,37 +2207,50 @@
 
         <details class="faq-item">
           <summary>How do I download a YouTube video?</summary>
-          <p class="faq-answer">Copy the YouTube video URL, paste it into the AnyDown search bar, and click <strong>Fetch</strong>. Choose your preferred quality (from 360p up to 4K MP4) and click download. For uninterrupted mobile downloads on Android, use our native <a href="#android-app" style="color: #E8B800;">AD-YT Android APK</a>.</p>
+          <p class="faq-answer">Copy the YouTube video URL, paste it into the AnyDown search bar, and click
+            <strong>Fetch</strong>. Choose your preferred quality (from 360p up to 4K MP4) and click download. For
+            uninterrupted mobile downloads on Android, use our native <a href="#android-app"
+              style="color: #E8B800;">AD-YT Android APK</a>.</p>
         </details>
 
         <details class="faq-item">
           <summary>Can I extract audio from YouTube videos?</summary>
-          <p class="faq-answer">Yes. After fetching video details, choose the <strong>Audio</strong> (M4A) format option to save the high-bitrate audio stream directly without video.</p>
+          <p class="faq-answer">Yes. After fetching video details, choose the <strong>Audio</strong> (M4A) format option
+            to save the high-bitrate audio stream directly without video.</p>
         </details>
 
         <details class="faq-item">
           <summary>What video resolutions are supported?</summary>
-          <p class="faq-answer">AnyDown displays every available video resolution for each URL: 360p, 480p, 720p HD, 1080p Full HD, 1440p 2K, and 2160p 4K UHD. Video streams are delivered in standard MP4 format.</p>
+          <p class="faq-answer">AnyDown displays every available video resolution for each URL: 360p, 480p, 720p HD,
+            1080p Full HD, 1440p 2K, and 2160p 4K UHD. Video streams are delivered in standard MP4 format.</p>
         </details>
 
         <details class="faq-item">
           <summary>What is the difference between AnyDown on Google Play and the AD-YT APK?</summary>
-          <p class="faq-answer">Due to Google Play Store developer guidelines, the Play Store version of AnyDown has YouTube downloading disabled (YouTube Locked). The direct-distribution <strong>AD-YT APK (YouTube Unlocked Version)</strong> runs phone-side yt-dlp to support full-speed YouTube downloads directly on your Android device.</p>
+          <p class="faq-answer">Due to Google Play Store developer guidelines, the Play Store version of AnyDown has
+            YouTube downloading disabled (YouTube Locked). The direct-distribution <strong>AD-YT APK (YouTube Unlocked
+              Version)</strong> runs phone-side yt-dlp to support full-speed YouTube downloads directly on your Android
+            device.</p>
         </details>
 
         <details class="faq-item">
           <summary>Why does Android show a warning when installing the AD-YT APK?</summary>
-          <p class="faq-answer">When installing applications outside the Google Play Store, Android displays a standard security prompt saying <em>"File might be harmful"</em> or asking permission to install unknown apps. This is standard OS behavior for all sideloaded apps. The APK is safe, verified, and hosted directly on GitHub Releases.</p>
+          <p class="faq-answer">When installing applications outside the Google Play Store, Android displays a standard
+            security prompt saying <em>"File might be harmful"</em> or asking permission to install unknown apps. This
+            is standard OS behavior for all sideloaded apps. The APK is safe, verified, and hosted directly on GitHub
+            Releases.</p>
         </details>
 
         <details class="faq-item">
           <summary>Which platforms does AnyDown support?</summary>
-          <p class="faq-answer">AnyDown supports over 1000 media platforms, including YouTube, Instagram Reels, TikTok (no watermark), Twitter/X, Facebook, Vimeo, Dailymotion, Reddit, Twitch clips, and Bilibili.</p>
+          <p class="faq-answer">AnyDown supports over 1000 media platforms, including YouTube, Instagram Reels, TikTok
+            (no watermark), Twitter/X, Facebook, Vimeo, Dailymotion, Reddit, Twitch clips, and Bilibili.</p>
         </details>
 
         <details class="faq-item">
           <summary>Is AnyDown free to use?</summary>
-          <p class="faq-answer">Yes, AnyDown is 100% free with no registration, subscription fees, or hidden payment barriers.</p>
+          <p class="faq-answer">Yes, AnyDown is 100% free with no registration, subscription fees, or hidden payment
+            barriers.</p>
         </details>
 
       </div>
@@ -1478,28 +2262,33 @@
         <div class="app-banner-text">
           <p class="app-banner-eyebrow">▼ Android App</p>
           <h2 class="app-banner-title">Download faster with AD-YT (YouTube Unlocked)</h2>
-          <p class="app-banner-desc">YouTube, Instagram, TikTok and 1000+ sites working seamlessly on your Android phone. Client-side extraction, background downloads, and offline playback.</p>
+          <p class="app-banner-desc">YouTube, Instagram, TikTok and 1000+ sites working seamlessly on your Android
+            phone. Client-side extraction, background downloads, and offline playback.</p>
           <div class="app-banner-actions">
             <a href="https://github.com/abdulmughees00090/anydown-frontend/releases/download/v1.0/AD-YT-v1.0.apk"
-               download="AD-YT-v1.0.apk"
-               class="app-banner-btn app-banner-btn-apk"
-               title="Download AD-YT APK (YouTube Unlocked)">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0A0A0A" stroke-width="2.5"><path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              download="AD-YT-v1.0.apk" class="app-banner-btn app-banner-btn-apk"
+              title="Download AD-YT APK (YouTube Unlocked)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0A0A0A" stroke-width="2.5">
+                <path d="M12 2v14m-5-5l5 5 5-5M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
               <span>Download APK (YT Unlocked)</span>
             </a>
             <a href="https://play.google.com/store/apps/details?id=com.any.down.video.downloader.videodownloader"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="app-banner-btn app-banner-btn-play"
-               title="Get it on Play Store (YouTube Locked)">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.98.2l12.49-11.9-3.47-3.47L3.18 23.76zM.48 1.6A1.5 1.5 0 0 0 0 2.7v18.6c0 .43.17.83.48 1.1l.08.08 10.43-10.43v-.25L.56 1.52.48 1.6zM22.3 10.5l-2.97-1.69-3.3 3.14 3.3 3.15 3-1.71c.85-.48.85-1.27-.03-1.89zM4.16.24L16.65 12.1l-3.47 3.47L3.18.44A1.2 1.2 0 0 1 4.16.24z"/></svg>
+              target="_blank" rel="noopener noreferrer" class="app-banner-btn app-banner-btn-play"
+              title="Get it on Play Store (YouTube Locked)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path
+                  d="M3.18 23.76c.3.17.64.24.98.2l12.49-11.9-3.47-3.47L3.18 23.76zM.48 1.6A1.5 1.5 0 0 0 0 2.7v18.6c0 .43.17.83.48 1.1l.08.08 10.43-10.43v-.25L.56 1.52.48 1.6zM22.3 10.5l-2.97-1.69-3.3 3.14 3.3 3.15 3-1.71c.85-.48.85-1.27-.03-1.89zM4.16.24L16.65 12.1l-3.47 3.47L3.18.44A1.2 1.2 0 0 1 4.16.24z" />
+              </svg>
               <span>Get it on Play Store (YT Locked)</span>
             </a>
           </div>
         </div>
         <div class="app-banner-qr">
           <div class="qr-frame">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fgithub.com%2Fabdulmughees00090%2Fanydown-frontend%2Freleases%2Fdownload%2Fv1.0%2FAD-YT-v1.0.apk&bgcolor=111111&color=E8B800&qzone=2" alt="Scan to download AD-YT APK on Android" class="qr-img" width="130" height="130" />
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fgithub.com%2Fabdulmughees00090%2Fanydown-frontend%2Freleases%2Fdownload%2Fv1.0%2FAD-YT-v1.0.apk&bgcolor=111111&color=E8B800&qzone=2"
+              alt="Scan to download AD-YT APK on Android" class="qr-img" width="130" height="130" />
             <p class="qr-label">Scan for APK</p>
           </div>
         </div>
@@ -1512,7 +2301,8 @@
     <!-- ============================================ -->
     <section class="compare-section" aria-label="Version comparison and specifications">
       <h2 class="seo-section-title">Web vs. Play Store vs. AD-YT APK</h2>
-      <p class="seo-section-desc">Choose the right version for your needs. The standalone AD-YT Android APK operates client-side yt-dlp to deliver uninterrupted YouTube downloads.</p>
+      <p class="seo-section-desc">Choose the right version for your needs. The standalone AD-YT Android APK operates
+        client-side yt-dlp to deliver uninterrupted YouTube downloads.</p>
 
       <!-- Desktop / Tablet Table View -->
       <div class="table-container">
@@ -1574,7 +2364,7 @@
 
       <!-- Mobile Native Comparison Cards -->
       <div class="compare-mobile-cards" aria-label="Mobile version comparison list">
-        
+
         <!-- Card 1: AD-YT APK (Recommended) -->
         <div class="compare-card card-featured">
           <div class="compare-card-header">
@@ -1693,7 +2483,9 @@
 
       <!-- Sideload Security Notice -->
       <div class="security-notice-box" id="apk-specs">
-        <strong>Security Notice:</strong> When installing AD-YT outside Google Play, Android may show a standard prompt saying <em>"File might be harmful"</em> or asking permission to install unknown apps. This is standard Android security for sideloaded APKs. This build is clean, transparently hosted on GitHub, and contains no malware.
+        <strong>Security Notice:</strong> When installing AD-YT outside Google Play, Android may show a standard prompt
+        saying <em>"File might be harmful"</em> or asking permission to install unknown apps. This is standard Android
+        security for sideloaded APKs. This build is clean, transparently hosted on GitHub, and contains no malware.
       </div>
     </section>
 
@@ -1705,11 +2497,11 @@
       <div class="ad-container">
         <script>
           atOptions = {
-            'key' : '5c46d258532be8fa2965609bc742548c',
-            'format' : 'iframe',
-            'height' : 60,
-            'width' : 468,
-            'params' : {}
+            'key': '5c46d258532be8fa2965609bc742548c',
+            'format': 'iframe',
+            'height': 60,
+            'width': 468,
+            'params': {}
           };
         </script>
         <script src="https://walkingdrunkard.com/5c46d258532be8fa2965609bc742548c/invoke.js"></script>
@@ -1717,24 +2509,23 @@
     </div>
 
     <footer class="footer" role="contentinfo">
-      <p>AnyDown &copy; 2026 &nbsp;·&nbsp; Free YouTube &amp; Online Video Downloader &nbsp;·&nbsp; AD-YT Android APK</p>
-      <p class="footer-keywords">YouTube Video Downloader &nbsp;·&nbsp; YouTube to MP4 &nbsp;·&nbsp; 4K Video Downloader &nbsp;·&nbsp; Audio Stream Extraction &nbsp;·&nbsp; AD-YT APK (YouTube Unlocked)</p>
-      <p class="footer-legal">For personal use only. Respect content creators' rights. AnyDown is not affiliated with YouTube, Google, Instagram, TikTok or any other platform referenced on this site.</p>
+      <p>AnyDown &copy; 2026 &nbsp;·&nbsp; Free YouTube &amp; Online Video Downloader &nbsp;·&nbsp; AD-YT Android APK
+      </p>
+      <p class="footer-keywords">YouTube Video Downloader &nbsp;·&nbsp; YouTube to MP4 &nbsp;·&nbsp; 4K Video Downloader
+        &nbsp;·&nbsp; Audio Stream Extraction &nbsp;·&nbsp; AD-YT APK (YouTube Unlocked)</p>
+      <p class="footer-legal">For personal use only. Respect content creators' rights. AnyDown is not affiliated with
+        YouTube, Google, Instagram, TikTok or any other platform referenced on this site.</p>
     </footer>
 
   </div>
 
   <!-- SilverFox Dynamics Link -->
   <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
-    <a href="https://silverfoxdynamics.com"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="SilverFox Dynamics — AnyDown developer"
-       style="display: block; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); border-radius: 40px; padding: 8px 16px; border: 1px solid rgba(232,184,0,0.4); transition: all 0.3s ease; text-decoration: none;">
-      <img src="sfd.png"
-           alt="SilverFox Dynamics"
-           style="height: 32px; width: auto; display: block;"
-           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+    <a href="https://silverfoxdynamics.com" target="_blank" rel="noopener noreferrer"
+      aria-label="SilverFox Dynamics — AnyDown developer"
+      style="display: block; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); border-radius: 40px; padding: 8px 16px; border: 1px solid rgba(232,184,0,0.4); transition: all 0.3s ease; text-decoration: none;">
+      <img src="sfd.png" alt="SilverFox Dynamics" style="height: 32px; width: auto; display: block;"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
       <span style="display: none; color: var(--mustard); font-size: 14px; font-weight: 500;">SilverFox</span>
     </a>
   </div>
@@ -1812,7 +2603,39 @@
         callout.classList.add('is-visible');
       }
     })();
+
+    // ── Browser Extension Guide Tab Switcher ────────────────────────────
+    (function initExtGuideTabs() {
+      const buttons = document.querySelectorAll('[data-ext-tab]');
+      const panels = {
+        chrome: document.getElementById('ext-panel-chrome'),
+        edge: document.getElementById('ext-panel-edge'),
+        firefox: document.getElementById('ext-panel-firefox')
+      };
+      if (!buttons.length) return;
+
+      function selectTab(name) {
+        buttons.forEach((b) => {
+          const active = b.getAttribute('data-ext-tab') === name;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        Object.entries(panels).forEach(([key, panel]) => {
+          if (panel) panel.classList.toggle('active', key === name);
+        });
+      }
+
+      buttons.forEach((b) => {
+        b.addEventListener('click', () => selectTab(b.getAttribute('data-ext-tab')));
+      });
+
+      const ua = navigator.userAgent || '';
+      if (/Edg\//i.test(ua)) selectTab('edge');
+      else if (/Firefox\//i.test(ua)) selectTab('firefox');
+      else selectTab('chrome');
+    })();
   </script>
 
 </body>
+
 </html>
