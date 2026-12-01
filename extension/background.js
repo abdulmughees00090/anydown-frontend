@@ -304,20 +304,47 @@ async function openSmartLinkTab() {
   return false;
 }
 
-async function triggerDownloadWithSmartLink({ url, filename, ext }) {
+async function triggerDownloadWithSmartLink({ url, filename, ext, youtubeVideoId }) {
   if (!url || !/^https?:\/\//i.test(url)) {
     return { ok: false, error: "Invalid download URL" };
   }
 
+  let finalUrl = url;
+
+  // For YouTube googlevideo URLs, pre-check reachability; if expired/403, refresh once via InnerTube
+  if (/googlevideo\.com\/videoplayback/i.test(finalUrl) && youtubeVideoId) {
+    try {
+      const check = await fetch(finalUrl, { method: "HEAD" });
+      if (!check.ok) {
+        const refreshed = await fetchYouTubeInfoFromBrowser(`https://www.youtube.com/watch?v=${youtubeVideoId}`);
+        if (refreshed.ok && refreshed.muxedFormats && refreshed.muxedFormats[0]?.url) {
+          finalUrl = refreshed.muxedFormats[0].url;
+        }
+      }
+    } catch (_) {
+      // Proceed with original URL if HEAD fails
+    }
+  }
+
   await openSmartLinkTab();
 
-  const safeName = sanitizeFilename(filename, ext || guessExtFromMimeOrUrl("", url));
+  const safeName = sanitizeFilename(filename, ext || guessExtFromMimeOrUrl("", finalUrl));
   try {
     const downloadId = await chrome.downloads.download({
-      url,
+      url: finalUrl,
       filename: safeName,
       saveAs: false
     });
+
+    // Brief check (1.2s) for immediate SERVER_FORBIDDEN so caller can fall back to in-page Blob download
+    if (/googlevideo\.com\/videoplayback/i.test(finalUrl)) {
+      await new Promise((r) => setTimeout(r, 1200));
+      const [item] = await chrome.downloads.search({ id: downloadId });
+      if (item && item.state === "interrupted" && item.error === "SERVER_FORBIDDEN") {
+        return { ok: false, fallbackBlob: true, url: finalUrl, filename: safeName, error: "SERVER_FORBIDDEN" };
+      }
+    }
+
     return { ok: true, downloadId, filename: safeName };
   } catch (err) {
     return { ok: false, error: String(err && err.message ? err.message : err) };

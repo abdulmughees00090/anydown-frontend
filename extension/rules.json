@@ -17,5 +17,29 @@
       "excludedInitiatorDomains": ["youtube.com", "www.youtube.com", "m.youtube.com"],
       "resourceTypes": ["xmlhttprequest"]
     }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "User-Agent",
+          "operation": "set",
+          "value": "com.google.android.youtube/20.10.38 (Linux; U; Android 15) gzip"
+        },
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://www.youtube.com/"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||googlevideo.com/videoplayback",
+      "excludedInitiatorDomains": ["youtube.com", "www.youtube.com", "m.youtube.com"],
+      "resourceTypes": ["other", "main_frame", "sub_frame", "xmlhttprequest"]
+    }
   }
 ]

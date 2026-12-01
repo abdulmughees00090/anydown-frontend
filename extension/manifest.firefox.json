@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AnyDown Video Downloader",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Download videos directly from YouTube and web pages using your own browser.",
   "browser_specific_settings": {
     "gecko": {

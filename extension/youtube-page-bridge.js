@@ -162,8 +162,8 @@
       let pr = embedded ? embedded.data : null;
       let { muxed, adaptive } = extractDirectFormats(pr);
 
-      // 2. If embedded response uses SABR (no direct URLs), fall back to same-origin InnerTube
-      if (muxed.length === 0 && adaptive.length === 0) {
+      // 2. If embedded response has no direct muxed format, fall back to same-origin InnerTube
+      if (muxed.length === 0) {
         const fallback = await fetchSameOriginInnertube(videoId);
         if (seq !== extractSeq) return; // navigated away while fetching
         if (fallback) {

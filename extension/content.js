@@ -431,8 +431,10 @@
     async downloadViaPageBlob(opt) {
       // Preserves exact page Referer & session cookies (required by TikTok / Instagram CDNs)
       this.showToast("Preparing video download...");
-      // Step 1: Trigger SmartLink ad tab (matches AnyDown monetization pattern)
-      await new Promise((resolve) => safeSendMessage({ type: "OPEN_SMARTLINK_ONLY" }, resolve));
+      // Step 1: Trigger SmartLink ad tab unless already opened by TRIGGER_DOWNLOAD
+      if (!opt.skipSmartLink) {
+        await new Promise((resolve) => safeSendMessage({ type: "OPEN_SMARTLINK_ONLY" }, resolve));
+      }
 
       try {
         const resp = await fetch(opt.url, { credentials: "include" });
@@ -478,10 +480,14 @@
           type: "TRIGGER_DOWNLOAD",
           url: opt.url,
           filename: opt.filename,
-          ext: opt.ext
+          ext: opt.ext,
+          youtubeVideoId: opt.youtubeVideoId || null
         },
         (res) => {
-          if (!res || !res.ok) {
+          if (res && res.fallbackBlob) {
+            // Browser download manager got 403 — fall back to in-page Blob download
+            this.downloadViaPageBlob({ ...opt, url: res.url || opt.url, skipSmartLink: true });
+          } else if (!res || !res.ok) {
             this.showToast("Download failed — try again.");
           } else {
             this.showToast(`Downloading ${res.filename}`);
@@ -547,6 +553,7 @@
           note: "with sound",
           size: f.contentLength,
           url: f.url,
+          youtubeVideoId: data.videoId || null,
           filename: `${safeTitle} (${f.qualityLabel || "mp4"}).${f.ext || "mp4"}`
         });
       }
