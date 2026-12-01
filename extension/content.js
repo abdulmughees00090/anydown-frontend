@@ -622,6 +622,7 @@
     });
 
     requestYtData();
+    setTimeout(requestYtData, 1500);
     setTimeout(() => {
       if (!bridgeResponded) ensureFirefoxBridge();
     }, 800);
