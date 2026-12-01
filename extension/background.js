@@ -1,9 +1,10 @@
-/* AnyDown Browser Extension — Background Service Worker
+/* AnyDown Browser Extension — Background Service Worker (v1.1.0)
  *
  * Strictly scoped to:
- * 1. Detecting direct video file responses (mp4/webm/mov/m4v/ogv) per tab (in-memory only).
- * 2. Opening SMARTLINK_URL in a new tab and initiating browser downloads via chrome.downloads.
- * 3. Extracting YouTube formats via the user's own browser/IP when requested by AnyDown's website.
+ * 1. Detecting playable direct video responses per tab (in-memory only),
+ *    filtering out DASH byte-range fragments, audio-only tracks, and UI animations.
+ * 2. Opening SMARTLINK_URL in a new tab and initiating browser downloads.
+ * 3. Extracting YouTube formats via the user's own browser/IP for AnyDown's website.
  * 4. Responding to extension-detection pings from AnyDown's website.
  *
  * No tracking, no analytics, no credential harvesting, no persistent browsing history.
@@ -15,16 +16,17 @@ if (typeof importScripts === "function") {
 
 const EXT_VERSION = chrome.runtime.getManifest().version;
 
-// In-memory map: tabId -> Map<url, { url, mimeType, ext, size, filename }>
+// In-memory map: tabId -> Map<dedupeKey, { url, mimeType, ext, size, filename, isDashVideoOnly }>
 const tabMediaMap = new Map();
 
 const DIRECT_VIDEO_MIME_RE = /^video\/(mp4|webm|ogg|quicktime|x-m4v)/i;
 const DIRECT_VIDEO_EXT_RE = /\.(mp4|webm|m4v|mov|ogv)(?:$|[?#])/i;
-const IGNORED_MEDIA_HOST_RE = /(^|\.)googlevideo\.com$/i;
+const IGNORED_MEDIA_HOST_RE = /(^|\.)(googlevideo\.com|ttwstatic\.com)$/i;
+const IG_CDN_HOST_RE = /(^|\.)(cdninstagram\.com|fbcdn\.net)$/i;
+const TT_CDN_HOST_RE = /(^|\.)(tiktok\.com|tiktokcdn\.com|tiktokv\.com)$/i;
 
 function sanitizeFilename(name, fallbackExt = "mp4") {
   const safeExt = String(fallbackExt || "mp4").replace(/[^a-z0-9]/gi, "").toLowerCase() || "mp4";
-  // Strip any existing extension first so slicing never chops off the extension
   const raw = String(name || "video").replace(/\.[a-z0-9]{2,5}$/i, "");
   const cleaned = raw
     .replace(/[<>:"/\\|?*\x00-\x1F]/g, " ")
@@ -51,25 +53,35 @@ function extractFilenameFromUrl(url, ext) {
   try {
     const u = new URL(url);
     const seg = decodeURIComponent(u.pathname.split("/").pop() || "");
-    if (seg && seg.length > 2) return sanitizeFilename(seg, ext);
+    if (seg && seg.length > 2 && !/^videoplayback$/i.test(seg)) return sanitizeFilename(seg, ext);
   } catch (_) {}
   return `video.${ext}`;
 }
 
-/* ── STEP 2: Passive network inspection for direct video files ── */
+function decodeBase64Safe(str) {
+  try {
+    const normalized = str.replace(/-/g, "+").replace(/_/g, "/");
+    return atob(normalized);
+  } catch (_) {
+    return "";
+  }
+}
+
+/* ── Passive network inspection with fragment & audio-only filtering ── */
 if (chrome.webRequest && chrome.webRequest.onHeadersReceived) {
   chrome.webRequest.onHeadersReceived.addListener(
     (details) => {
       if (details.tabId < 0) return;
       if (details.statusCode < 200 || details.statusCode >= 300) return;
 
-      let host = "";
+      let parsedUrl;
       try {
-        host = new URL(details.url).hostname;
+        parsedUrl = new URL(details.url);
       } catch (_) {
         return;
       }
-      // YouTube adaptive chunks are handled by our dedicated YouTube extractor
+
+      const host = parsedUrl.hostname;
       if (IGNORED_MEDIA_HOST_RE.test(host)) return;
 
       const headers = details.responseHeaders || [];
@@ -81,26 +93,68 @@ if (chrome.webRequest && chrome.webRequest.onHeadersReceived) {
         if (n === "content-length") contentLength = Number(h.value || 0);
       }
 
+      // Skip audio-only responses outright
+      if (/^audio\//i.test(contentType)) return;
+
       const isVideoMime = DIRECT_VIDEO_MIME_RE.test(contentType);
       const isVideoUrl = DIRECT_VIDEO_EXT_RE.test(details.url);
       if (!isVideoMime && !isVideoUrl) return;
 
-      // Ignore tiny probe/tracking responses (< 50KB if Content-Length is known)
+      // Ignore tiny probe/tracking clips (< 50KB if Content-Length is known)
       if (contentLength > 0 && contentLength < 50 * 1024) return;
 
-      const ext = guessExtFromMimeOrUrl(contentType, details.url);
+      let cleanUrl = details.url;
+      let isDashVideoOnly = false;
+
+      // Instagram / Facebook CDN cleanup: strip DASH byte-range params & skip audio tracks
+      if (IG_CDN_HOST_RE.test(host)) {
+        const efgRaw = parsedUrl.searchParams.get("efg") || "";
+        const efgDecoded = decodeBase64Safe(efgRaw);
+        if (/audio|heaac|dash_ln_heaac|baseline_audio/i.test(efgDecoded)) {
+          return; // Skip audio-only DASH track
+        }
+        if (/dash_/i.test(efgDecoded) || parsedUrl.searchParams.has("bytestart") || parsedUrl.searchParams.has("byteend")) {
+          isDashVideoOnly = true;
+        }
+        // Strip bytestart / byteend so we store the full, un-fragmented MP4 base URL
+        const cleaned = new URL(details.url);
+        cleaned.searchParams.delete("bytestart");
+        cleaned.searchParams.delete("byteend");
+        cleanUrl = cleaned.toString();
+      } else if (parsedUrl.searchParams.has("bytestart") || parsedUrl.searchParams.has("byteend")) {
+        // Generic DASH byte-range fragment cleanup
+        const cleaned = new URL(details.url);
+        cleaned.searchParams.delete("bytestart");
+        cleaned.searchParams.delete("byteend");
+        cleanUrl = cleaned.toString();
+      }
+
+      // TikTok CDN: only accept real video streams, skip static assets
+      if (TT_CDN_HOST_RE.test(host) && !/\/video\/tos\/|video_mp4/i.test(details.url) && !isVideoMime) {
+        return;
+      }
+
+      const ext = guessExtFromMimeOrUrl(contentType, cleanUrl);
+      // Deduplicate by origin + pathname so range requests / duplicate tokens don't multiply options
+      const dedupeKey = `${parsedUrl.origin}${parsedUrl.pathname}`;
+
       if (!tabMediaMap.has(details.tabId)) {
         tabMediaMap.set(details.tabId, new Map());
       }
       const map = tabMediaMap.get(details.tabId);
-      if (map.size >= 25) return; // cap per-tab memory
+      if (map.size >= 15 && !map.has(dedupeKey)) return;
 
-      map.set(details.url, {
-        url: details.url,
+      const existing = map.get(dedupeKey);
+      // Prefer progressive (non-DASH) or larger known size
+      if (existing && !existing.isDashVideoOnly && isDashVideoOnly) return;
+
+      map.set(dedupeKey, {
+        url: cleanUrl,
         mimeType: contentType.split(";")[0].trim() || `video/${ext}`,
         ext,
-        size: contentLength || null,
-        filename: extractFilenameFromUrl(details.url, ext)
+        size: (parsedUrl.searchParams.has("bytestart") ? null : (contentLength || existing?.size || null)),
+        filename: extractFilenameFromUrl(cleanUrl, ext),
+        isDashVideoOnly
       });
     },
     { urls: ["<all_urls>"] },
@@ -108,7 +162,6 @@ if (chrome.webRequest && chrome.webRequest.onHeadersReceived) {
   );
 }
 
-// Clear per-tab media cache on navigation or tab close
 chrome.tabs.onRemoved.addListener((tabId) => {
   tabMediaMap.delete(tabId);
 });
@@ -119,7 +172,7 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
   }
 });
 
-/* ── STEP 1 / STEP 6: YouTube extraction from browser/IP (used by AnyDown website) ── */
+/* ── YouTube extraction from browser/IP (used by AnyDown website) ── */
 function extractYouTubeId(rawUrl) {
   try {
     const u = new URL(rawUrl);
@@ -144,7 +197,7 @@ function simplifyYtFormat(f, kind) {
 
   return {
     itag: f.itag,
-    kind, // "muxed" | "video" | "audio"
+    kind,
     mimeType: mimeRaw,
     ext,
     qualityLabel: f.qualityLabel || (kind === "audio" ? `${Math.round((f.bitrate || 0) / 1000)}kbps` : f.quality || ""),
@@ -209,8 +262,6 @@ async function fetchYouTubeInfoFromBrowser(videoUrl) {
       lastStatus = status;
       lastReason = pr.playabilityStatus?.reason || "";
 
-      // Only expose progressive muxed formats (e.g. itag 18 MP4) which reliably
-      // download via chrome.downloads without GVS 403 SERVER_FORBIDDEN errors.
       const muxed = (pr.streamingData?.formats || []).filter(f => f.url).map(f => simplifyYtFormat(f, "muxed"));
 
       if (muxed.length > 0) {
@@ -242,21 +293,23 @@ async function fetchYouTubeInfoFromBrowser(videoUrl) {
   };
 }
 
-/* ── STEP 4: SmartLink + Download handler ── */
+/* ── SmartLink + Download handlers ── */
+async function openSmartLinkTab() {
+  if (typeof SMARTLINK_URL === "string" && /^https?:\/\//i.test(SMARTLINK_URL)) {
+    try {
+      await chrome.tabs.create({ url: SMARTLINK_URL, active: true });
+      return true;
+    } catch (_) {}
+  }
+  return false;
+}
+
 async function triggerDownloadWithSmartLink({ url, filename, ext }) {
   if (!url || !/^https?:\/\//i.test(url)) {
     return { ok: false, error: "Invalid download URL" };
   }
 
-  // Open Adsterra SmartLink in a new tab before delivering the file,
-  // matching the two-step monetization pattern on AnyDown web & Android.
-  if (typeof SMARTLINK_URL === "string" && /^https?:\/\//i.test(SMARTLINK_URL)) {
-    try {
-      await chrome.tabs.create({ url: SMARTLINK_URL, active: true });
-    } catch (_) {
-      // Never block the user's download if opening the ad tab fails
-    }
-  }
+  await openSmartLinkTab();
 
   const safeName = sanitizeFilename(filename, ext || guessExtFromMimeOrUrl("", url));
   try {
@@ -271,17 +324,16 @@ async function triggerDownloadWithSmartLink({ url, filename, ext }) {
   }
 }
 
-/* ── STEP 5: Internal & External Message Handlers ── */
+/* ── Internal & External Message Handlers ── */
 function buildPingResponse() {
   return {
     installed: true,
     name: "AnyDown Video Downloader",
     version: EXT_VERSION,
-    capabilities: ["youtube", "generic-video"]
+    capabilities: ["youtube", "tiktok", "instagram", "generic-video"]
   };
 }
 
-// Messages from our own content scripts (content.js & site-bridge.js)
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || !msg.type) return false;
 
@@ -299,6 +351,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return false;
   }
 
+  if (msg.type === "OPEN_SMARTLINK_ONLY") {
+    openSmartLinkTab().then((opened) => sendResponse({ ok: true, opened }));
+    return true;
+  }
+
   if (msg.type === "TRIGGER_DOWNLOAD") {
     triggerDownloadWithSmartLink(msg).then(sendResponse);
     return true;
@@ -312,7 +369,6 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   return false;
 });
 
-// Messages from AnyDown's website via externally_connectable (Chrome/Edge)
 if (chrome.runtime.onMessageExternal) {
   chrome.runtime.onMessageExternal.addListener((msg, sender, sendResponse) => {
     if (!msg || !msg.type) return false;

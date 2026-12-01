@@ -26,7 +26,7 @@
       if (url.pathname === "/watch") return url.searchParams.get("v");
       const shortsMatch = url.pathname.match(/^\/shorts\/([a-zA-Z0-9_-]{11})/);
       if (shortsMatch) return shortsMatch[1];
-    } catch (_) {}
+    } catch (_) { }
     return null;
   }
 
@@ -39,7 +39,7 @@
           return { source: "embedded:movie_player", data: pr };
         }
       }
-    } catch (_) {}
+    } catch (_) { }
 
     try {
       const flexy = document.querySelector("ytd-watch-flexy");
@@ -47,14 +47,14 @@
       if (pr && (!expectedVideoId || pr.videoDetails?.videoId === expectedVideoId)) {
         return { source: "embedded:ytd-watch-flexy", data: pr };
       }
-    } catch (_) {}
+    } catch (_) { }
 
     try {
       const pr = window.ytInitialPlayerResponse;
       if (pr && (!expectedVideoId || pr.videoDetails?.videoId === expectedVideoId)) {
         return { source: "embedded:ytInitialPlayerResponse", data: pr };
       }
-    } catch (_) {}
+    } catch (_) { }
 
     return null;
   }
@@ -65,8 +65,8 @@
     const ext = mimeBase.includes("mp4")
       ? (kind === "audio" ? "m4a" : "mp4")
       : mimeBase.includes("webm")
-      ? "webm"
-      : "mp4";
+        ? "webm"
+        : "mp4";
 
     return {
       itag: f.itag,
@@ -134,91 +134,91 @@
         });
         if (!r.ok) continue;
         const data = await r.json();
-        const { muxed } = extractDirectFormats(data);
-        if (muxed.length > 0) {
-          return { source: `innertube:${c.name}`, data, muxed, adaptive: [] };
-        }
-      } catch (_) {}
-    }
-    return null;
-  }
-
-  async function extractAndPost(force = false) {
-    const seq = ++extractSeq;
-    const videoId = getCurrentVideoId();
-    if (!videoId) {
-      lastExtractedId = null;
-      window.postMessage({ source: MSG_SOURCE, type: "YT_DATA", payload: null }, "*");
-      return;
-    }
-
-    if (!force && lastExtractedId === videoId) {
-      // Allow explicit requests to re-emit
-    }
-
-    // 1. Try embedded player response first (zero network requests)
-    const embedded = readEmbeddedPlayerResponse(videoId);
-    let chosenSource = embedded ? embedded.source : "none";
-    let pr = embedded ? embedded.data : null;
-    let { muxed, adaptive } = extractDirectFormats(pr);
-
-    // 2. If embedded response uses SABR (no direct URLs), fall back to same-origin InnerTube
-    if (muxed.length === 0 && adaptive.length === 0) {
-      const fallback = await fetchSameOriginInnertube(videoId);
-      if (seq !== extractSeq) return; // navigated away while fetching
-      if (fallback) {
-        chosenSource = fallback.source;
-        pr = fallback.data;
-        muxed = fallback.muxed;
-        adaptive = fallback.adaptive;
+          const { muxed } = extractDirectFormats(data);
+          if (muxed.length > 0) {
+            return { source: `innertube:${c.name}`, data, muxed, adaptive: [] };
+          }
+        } catch (_) { }
       }
+    return null;
     }
 
-    if (!pr) {
+    async function extractAndPost(force = false) {
+      const seq = ++extractSeq;
+      const videoId = getCurrentVideoId();
+      if (!videoId) {
+        lastExtractedId = null;
+        window.postMessage({ source: MSG_SOURCE, type: "YT_DATA", payload: null }, "*");
+        return;
+      }
+
+      if (!force && lastExtractedId === videoId) {
+        // Allow explicit requests to re-emit
+      }
+
+      // 1. Try embedded player response first (zero network requests)
+      const embedded = readEmbeddedPlayerResponse(videoId);
+      let chosenSource = embedded ? embedded.source : "none";
+      let pr = embedded ? embedded.data : null;
+      let { muxed, adaptive } = extractDirectFormats(pr);
+
+      // 2. If embedded response uses SABR (no direct URLs), fall back to same-origin InnerTube
+      if (muxed.length === 0 && adaptive.length === 0) {
+        const fallback = await fetchSameOriginInnertube(videoId);
+        if (seq !== extractSeq) return; // navigated away while fetching
+        if (fallback) {
+          chosenSource = fallback.source;
+          pr = fallback.data;
+          muxed = fallback.muxed;
+          adaptive = fallback.adaptive;
+        }
+      }
+
+      if (!pr) {
+        window.postMessage({
+          source: MSG_SOURCE,
+          type: "YT_DATA",
+          payload: { videoId, ready: false, reason: "Player response unavailable" }
+        }, "*");
+        return;
+      }
+
+      lastExtractedId = videoId;
+      const details = pr.videoDetails || {};
+      const status = pr.playabilityStatus || {};
+      const thumbs = details.thumbnail?.thumbnails || [];
+
       window.postMessage({
         source: MSG_SOURCE,
         type: "YT_DATA",
-        payload: { videoId, ready: false, reason: "Player response unavailable" }
+        payload: {
+          ready: true,
+          source: chosenSource,
+          videoId: details.videoId || videoId,
+          title: details.title || document.title.replace(/ - YouTube$/, ""),
+          author: details.author || "",
+          lengthSeconds: Number(details.lengthSeconds || 0),
+          thumbnail: thumbs.length ? thumbs[thumbs.length - 1].url : "",
+          playabilityStatus: status.status || "UNKNOWN",
+          playabilityReason: status.reason || "",
+          muxedFormats: muxed,
+          adaptiveFormats: adaptive
+        }
       }, "*");
-      return;
     }
 
-    lastExtractedId = videoId;
-    const details = pr.videoDetails || {};
-    const status = pr.playabilityStatus || {};
-    const thumbs = details.thumbnail?.thumbnails || [];
+    window.__anydownExtractYt = () => extractAndPost(true);
 
-    window.postMessage({
-      source: MSG_SOURCE,
-      type: "YT_DATA",
-      payload: {
-        ready: true,
-        source: chosenSource,
-        videoId: details.videoId || videoId,
-        title: details.title || document.title.replace(/ - YouTube$/, ""),
-        author: details.author || "",
-        lengthSeconds: Number(details.lengthSeconds || 0),
-        thumbnail: thumbs.length ? thumbs[thumbs.length - 1].url : "",
-        playabilityStatus: status.status || "UNKNOWN",
-        playabilityReason: status.reason || "",
-        muxedFormats: muxed,
-        adaptiveFormats: adaptive
+    window.addEventListener("message", (event) => {
+      if (event.source !== window) return;
+      if (event.data && event.data.source === "anydown-yt-content" && event.data.type === "REQUEST_YT_DATA") {
+        extractAndPost(true);
       }
-    }, "*");
-  }
+    });
 
-  window.__anydownExtractYt = () => extractAndPost(true);
+    window.addEventListener("yt-navigate-finish", () => {
+      setTimeout(() => extractAndPost(true), 400);
+    });
 
-  window.addEventListener("message", (event) => {
-    if (event.source !== window) return;
-    if (event.data && event.data.source === "anydown-yt-content" && event.data.type === "REQUEST_YT_DATA") {
-      extractAndPost(true);
-    }
-  });
-
-  window.addEventListener("yt-navigate-finish", () => {
-    setTimeout(() => extractAndPost(true), 400);
-  });
-
-  extractAndPost(true);
-})();
+    extractAndPost(true);
+  }) ();

@@ -1,11 +1,9 @@
-/* AnyDown Browser Extension — Content Script (v1.0.1)
+/* AnyDown Browser Extension — Content Script (v1.1.0)
  *
  * Strictly limited to:
- * 1. Detecting playable videos on the current page (YouTube watch/shorts via
- *    youtube-page-bridge.js; generic pages via <video> DOM scan + passive
- *    network-detected direct video files from background.js).
+ * 1. Detecting playable videos on YouTube, TikTok, Instagram, and generic HTML5 pages.
  * 2. Showing a small, unobtrusive AnyDown download button on/near detected videos.
- * 3. Passing the user's chosen download URL to background.js.
+ * 3. Opening SMARTLINK_URL via background.js and delivering playable video files.
  *
  * Trusted-Types safe: uses zero innerHTML assignments.
  */
@@ -13,10 +11,12 @@
   if (window.__anydownContentInitialized) return;
   window.__anydownContentInitialized = true;
 
-  const IS_YOUTUBE = /(^|\.)youtube\.com$/i.test(window.location.hostname);
-  const IS_ANYDOWN_SITE = window.location.hostname === "anydown.silverfoxdynamics.com";
+  const HOST = window.location.hostname.toLowerCase();
+  const IS_YOUTUBE = /(^|\.)youtube\.com$/i.test(HOST);
+  const IS_TIKTOK = /(^|\.)tiktok\.com$/i.test(HOST);
+  const IS_INSTAGRAM = /(^|\.)instagram\.com$/i.test(HOST);
+  const IS_ANYDOWN_SITE = HOST === "anydown.silverfoxdynamics.com";
 
-  // Never inject overlay download buttons on AnyDown's own website
   if (IS_ANYDOWN_SITE) return;
 
   function isExtensionAlive() {
@@ -51,6 +51,19 @@
     return mb < 1024 ? `${mb.toFixed(1)} MB` : `${(mb / 1024).toFixed(2)} GB`;
   }
 
+  function sanitizeClientFilename(name, ext = "mp4") {
+    const safeExt = String(ext || "mp4").replace(/[^a-z0-9]/gi, "").toLowerCase() || "mp4";
+    const cleaned = String(name || "video")
+      .replace(/\.[a-z0-9]{2,5}$/i, "")
+      .replace(/[<>:"/\\|?*\x00-\x1F]/g, " ")
+      .replace(/[\u{1F000}-\u{1FFFF}]/gu, "")
+      .replace(/\s+/g, " ")
+      .replace(/^[.\s]+|[.\s]+$/g, "")
+      .slice(0, 90)
+      .replace(/[.\s]+$/g, "");
+    return `${cleaned || "video"}.${safeExt}`;
+  }
+
   function createDownloadSvg() {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
@@ -68,7 +81,6 @@
 
   /* ══════════════════════════════════════════════════════
      SHADOW-DOM DOWNLOAD BUTTON UI
-     Consistent with AnyDown palette: #0A0A0A surface, #E8B800 gold accent.
   ══════════════════════════════════════════════════════ */
   const SHADOW_CSS = `
     :host {
@@ -101,7 +113,7 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       transition: transform 0.15s ease, background 0.15s ease, opacity 0.2s ease;
-      opacity: 0.78;
+      opacity: 0.82;
       line-height: 1;
       user-select: none;
     }
@@ -121,8 +133,8 @@
     .ad-menu {
       display: none;
       margin-top: 6px;
-      min-width: 240px;
-      max-width: 300px;
+      min-width: 245px;
+      max-width: 310px;
       max-height: 320px;
       overflow-y: auto;
       background: rgba(14, 13, 10, 0.96);
@@ -208,6 +220,14 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .ad-footer-note {
+      margin-top: 6px;
+      padding: 7px 8px 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 10.5px;
+      color: rgba(240, 232, 204, 0.52);
+      line-height: 1.4;
+    }
     .ad-empty {
       padding: 10px 8px;
       font-size: 12px;
@@ -291,7 +311,7 @@
       this.toast.textContent = text;
       this.toast.classList.add("show");
       clearTimeout(this._toastTimer);
-      this._toastTimer = setTimeout(() => this.toast.classList.remove("show"), 2600);
+      this._toastTimer = setTimeout(() => this.toast.classList.remove("show"), 3200);
     }
 
     updatePosition() {
@@ -399,11 +419,57 @@
 
         this.menu.appendChild(item);
       }
+
+      if (data && data.footerNote) {
+        const fn = document.createElement("div");
+        fn.className = "ad-footer-note";
+        fn.textContent = data.footerNote;
+        this.menu.appendChild(fn);
+      }
+    }
+
+    async downloadViaPageBlob(opt) {
+      // Preserves exact page Referer & session cookies (required by TikTok / Instagram CDNs)
+      this.showToast("Preparing video download...");
+      // Step 1: Trigger SmartLink ad tab (matches AnyDown monetization pattern)
+      await new Promise((resolve) => safeSendMessage({ type: "OPEN_SMARTLINK_ONLY" }, resolve));
+
+      try {
+        const resp = await fetch(opt.url, { credentials: "include" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const blob = await resp.blob();
+        if (!blob || blob.size < 1024) throw new Error("Empty or invalid video response");
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = sanitizeClientFilename(opt.filename, opt.ext || "mp4");
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          a.remove();
+          URL.revokeObjectURL(blobUrl);
+        }, 5000);
+        this.showToast(`Saved ${a.download}`);
+      } catch (_) {
+        // Fallback to chrome.downloads if CORS blocks in-page fetch
+        safeSendMessage(
+          { type: "TRIGGER_DOWNLOAD", url: opt.url, filename: opt.filename, ext: opt.ext },
+          (res) => {
+            if (!res || !res.ok) this.showToast("Download failed — try again.");
+            else this.showToast(`Downloading ${res.filename}`);
+          }
+        );
+      }
     }
 
     startDownload(opt) {
       if (!isExtensionAlive()) {
         this.showToast("Extension reloaded — please refresh the page.");
+        return;
+      }
+      if (opt.usePageBlob) {
+        this.downloadViaPageBlob(opt);
         return;
       }
       this.showToast(`Starting download: ${opt.label}...`);
@@ -430,6 +496,15 @@
       window.removeEventListener("resize", this._positionBound);
       this.host.remove();
     }
+  }
+
+  function queryBackgroundMedia() {
+    return new Promise((resolve) => {
+      safeSendMessage({ type: "GET_DETECTED_MEDIA" }, (res) => {
+        if (!res || !res.ok) resolve([]);
+        else resolve(res.items || []);
+      });
+    });
   }
 
   /* ══════════════════════════════════════════════════════
@@ -462,8 +537,6 @@
       const safeTitle = data.title || "youtube-video";
       const options = [];
 
-      // Only list progressive muxed (Video + Audio) MP4 formats that reliably
-      // download via chrome.downloads without GVS 403 SERVER_FORBIDDEN errors.
       const muxed = (data.muxedFormats || []).filter(f => f.url);
       muxed.sort((a, b) => (b.height || 0) - (a.height || 0));
       for (const f of muxed) {
@@ -482,7 +555,8 @@
         title: safeTitle,
         forceMenu: true,
         options,
-        emptyMessage: "No directly downloadable format available for this video."
+        emptyMessage: "No directly downloadable format available for this video.",
+        footerNote: "YouTube restricts direct browser downloads to 360p MP4 (higher resolutions require server/app muxing). For HD/4K, use the AD-YT Android app or AnyDown Web."
       };
     }
 
@@ -515,7 +589,6 @@
       window.postMessage({ source: "anydown-yt-content", type: "REQUEST_YT_DATA" }, "*");
     }
 
-    // Firefox fallback: if MAIN-world bridge wasn't auto-injected by manifest, inject script safely
     function ensureFirefoxBridge() {
       if (bridgeResponded || !isExtensionAlive()) return;
       if (document.getElementById("anydown-yt-bridge-script")) return;
@@ -557,9 +630,216 @@
   }
 
   /* ══════════════════════════════════════════════════════
-     MODE B: GENERIC VIDEO DETECTION ON OTHER SITES
+     MODE B: TIKTOK — IN-PAGE BLOB DOWNLOAD WITH COOKIES & REFERER
   ══════════════════════════════════════════════════════ */
-  const trackedVideos = new Map(); // <video> -> DownloadOverlay
+  if (IS_TIKTOK) {
+    const trackedTt = new Map();
+
+    function extractTikTokJsonVideo() {
+      try {
+        const el = document.getElementById("__UNIVERSAL_DATA_FOR_REHYDRATION__");
+        if (!el || !el.textContent) return null;
+        const data = JSON.parse(el.textContent);
+        const item = data?.__DEFAULT_SCOPE__?.["webapp.video-detail"]?.itemInfo?.itemStruct;
+        if (!item || !item.video) return null;
+        const url = item.video.playAddr || item.video.downloadAddr;
+        if (!url || !/^https?:\/\//i.test(url)) return null;
+        return {
+          url,
+          title: item.desc || document.title.replace(/\s*\|\s*TikTok.*$/i, "") || "tiktok-video",
+          height: item.video.height || null
+        };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function buildTikTokOptions() {
+      const pageTitle = document.title.replace(/\s*\|\s*TikTok.*$/i, "").trim() || "tiktok-video";
+      const netSources = (await queryBackgroundMedia()).filter(n => !/ttwstatic\.com/i.test(n.url));
+      const jsonVid = extractTikTokJsonVideo();
+
+      const options = [];
+      // Prefer the live network-captured stream (guaranteed valid token for current session)
+      if (netSources.length) {
+        const best = netSources[netSources.length - 1];
+        options.push({
+          group: "TikTok Video (Ready to Play)",
+          label: jsonVid && jsonVid.height ? `${jsonVid.height}p MP4` : "HD MP4",
+          ext: "mp4",
+          note: "with sound",
+          size: best.size,
+          url: best.url,
+          filename: `${jsonVid?.title || pageTitle}.mp4`,
+          usePageBlob: true
+        });
+      } else if (jsonVid) {
+        options.push({
+          group: "TikTok Video (Ready to Play)",
+          label: jsonVid.height ? `${jsonVid.height}p MP4` : "HD MP4",
+          ext: "mp4",
+          note: "with sound",
+          url: jsonVid.url,
+          filename: `${jsonVid.title}.mp4`,
+          usePageBlob: true
+        });
+      }
+
+      return {
+        title: jsonVid?.title || pageTitle,
+        forceMenu: true,
+        options,
+        emptyMessage: "Start playing the TikTok video for a second, then click AnyDown again."
+      };
+    }
+
+    async function scanTikTok() {
+      if (!isExtensionAlive()) {
+        clearInterval(ttTimer);
+        return;
+      }
+      const videos = Array.from(document.querySelectorAll("video"));
+      for (const [el, ov] of trackedTt.entries()) {
+        if (!document.contains(el)) {
+          ov.destroy();
+          trackedTt.delete(el);
+        }
+      }
+      for (const v of videos) {
+        const rect = v.getBoundingClientRect();
+        if (rect.width < 150 || rect.height < 150) continue;
+        if (!trackedTt.has(v)) {
+          trackedTt.set(v, new DownloadOverlay(v, buildTikTokOptions));
+        } else {
+          trackedTt.get(v).updatePosition();
+        }
+      }
+    }
+
+    scanTikTok();
+    const ttTimer = setInterval(scanTikTok, 1500);
+    return;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     MODE C: INSTAGRAM — PROGRESSIVE VIDEO_VERSIONS + CLEAN DEDUPED FALLBACK
+  ══════════════════════════════════════════════════════ */
+  if (IS_INSTAGRAM) {
+    const trackedIg = new Map();
+
+    function extractInstagramProgressiveVideos() {
+      const shortcodeMatch = window.location.pathname.match(/\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);
+      const shortcode = shortcodeMatch ? shortcodeMatch[1] : null;
+      const results = [];
+      const seen = new Set();
+
+      const scripts = document.querySelectorAll('script[type="application/json"]');
+      for (const s of scripts) {
+        const txt = s.textContent || "";
+        if (!txt.includes("video_versions")) continue;
+        // If we are on a specific reel/post page, prefer the script mentioning that shortcode
+        if (shortcode && !txt.includes(shortcode)) continue;
+
+        const re = /"video_versions"\s*:\s*\[([^\]]+)\]/g;
+        let m;
+        while ((m = re.exec(txt)) !== null) {
+          const block = m[1];
+          const urlRe = /"url"\s*:\s*"([^"]+)"/g;
+          let um;
+          while ((um = urlRe.exec(block)) !== null) {
+            const rawUrl = um[1].replace(/\\\//g, "/").replace(/\\u0026/g, "&");
+            if (!/^https?:\/\//i.test(rawUrl)) continue;
+            try {
+              const u = new URL(rawUrl);
+              const key = `${u.origin}${u.pathname}`;
+              if (seen.has(key)) continue;
+              seen.add(key);
+              results.push({ url: rawUrl, key });
+            } catch (_) {}
+          }
+          if (results.length >= 2) break;
+        }
+        if (results.length) break;
+      }
+      return results;
+    }
+
+    async function buildInstagramOptions() {
+      const pageTitle = document.title.replace(/\s*•\s*Instagram.*$/i, "").trim() || "instagram-video";
+      const progressive = extractInstagramProgressiveVideos();
+      const options = [];
+
+      if (progressive.length) {
+        options.push({
+          group: "Instagram Video (Ready to Play)",
+          label: "MP4 Video",
+          ext: "mp4",
+          note: "with sound",
+          url: progressive[0].url,
+          filename: `${pageTitle}.mp4`,
+          usePageBlob: true
+        });
+      } else {
+        // Fallback: deduplicated, fragment-stripped, audio-filtered network streams from background.js
+        const netSources = await queryBackgroundMedia();
+        const bestNet = netSources.slice(-2); // show at most 2 clean unique videos, never raw fragments
+        bestNet.forEach((n, idx) => {
+          options.push({
+            group: n.isDashVideoOnly ? "Detected Video Stream (Video Only)" : "Instagram Video",
+            label: bestNet.length > 1 ? `MP4 Video #${idx + 1}` : "MP4 Video",
+            ext: n.ext || "mp4",
+            note: n.isDashVideoOnly ? "video only" : "with sound",
+            size: n.size,
+            url: n.url,
+            filename: `${pageTitle}.mp4`,
+            usePageBlob: true
+          });
+        });
+      }
+
+      return {
+        title: pageTitle,
+        forceMenu: true,
+        options,
+        emptyMessage: "Open the individual Reel or Post page (instagram.com/reel/...) and click AnyDown again.",
+        footerNote: options.some(o => o.note === "video only")
+          ? "Instagram feed plays split DASH streams. Open the individual Reel URL or use AnyDown Web / AD-YT app for full audio + video."
+          : null
+      };
+    }
+
+    async function scanInstagram() {
+      if (!isExtensionAlive()) {
+        clearInterval(igTimer);
+        return;
+      }
+      const videos = Array.from(document.querySelectorAll("video"));
+      for (const [el, ov] of trackedIg.entries()) {
+        if (!document.contains(el)) {
+          ov.destroy();
+          trackedIg.delete(el);
+        }
+      }
+      for (const v of videos) {
+        const rect = v.getBoundingClientRect();
+        if (rect.width < 150 || rect.height < 150) continue;
+        if (!trackedIg.has(v)) {
+          trackedIg.set(v, new DownloadOverlay(v, buildInstagramOptions));
+        } else {
+          trackedIg.get(v).updatePosition();
+        }
+      }
+    }
+
+    scanInstagram();
+    const igTimer = setInterval(scanInstagram, 1500);
+    return;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     MODE D: GENERIC VIDEO DETECTION ON OTHER SITES
+  ══════════════════════════════════════════════════════ */
+  const trackedVideos = new Map();
 
   function getDirectSrcFromVideo(videoEl) {
     const candidates = [];
@@ -577,15 +857,6 @@
       if (s.src) add(s.src, s.type || "");
     }
     return candidates;
-  }
-
-  function queryBackgroundMedia() {
-    return new Promise((resolve) => {
-      safeSendMessage({ type: "GET_DETECTED_MEDIA" }, (res) => {
-        if (!res || !res.ok) resolve([]);
-        else resolve(res.items || []);
-      });
-    });
   }
 
   async function buildGenericOptions(videoEl) {
